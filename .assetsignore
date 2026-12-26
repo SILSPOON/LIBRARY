@@ -1,0 +1,10 @@
+# Cloudflare Workers 静态资源忽略清单（gitignore 语法）
+# 网站运行只需要：index.html、02_图片、04_正文分片
+# 01_小说文本 是纯文本存档，页面不读取；其中的文件名含 # 和 %，会导致上传清单校验失败
+01_小说文本/
+03_站点数据/
+使用说明.txt
+README.md
+wrangler.jsonc
+.git/
+.wrangler/
