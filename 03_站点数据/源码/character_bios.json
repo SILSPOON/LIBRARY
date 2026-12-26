@@ -1,0 +1,1052 @@
+{
+ "可爱标记童子军": {
+  "en": "Cutie Mark Crusaders",
+  "bio": "由小苹花、甜贝儿、飞板璐组成的小马谷幼驹三人组。三匹小马起初都没有可爱标记，于是结伴尝试各种活动寻找自己的天赋；后来三人先后得到可爱标记，仍以“可爱标记童子军”之名活跃。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E5%8F%AF%E7%88%B1%E6%A0%87%E8%AE%B0%E7%AB%A5%E5%AD%90%E5%86%9B",
+  "sourceKind": "wiki"
+ },
+ "Mane_6": {
+  "en": "Mane Six",
+  "bio": "《友谊就是魔法》的核心六人组：暮光闪闪、云宝黛茜、苹果杰克、萍琪派、瑞瑞与小蝶，分别代表谐律精华的六种美德，是小马国最要好的朋友与守护者。",
+  "source": "维基百科",
+  "url": "https://zh.wikipedia.org/wiki/Mane_Six",
+  "sourceKind": "wiki"
+ },
+ "暮光闪闪": {
+  "en": "Twilight Sparkle",
+  "bio": "原为塞拉斯蒂娅公主的学生，一只天赋出众的独角兽；在小马谷结交五位好友后成为谐律元素“魔法”的持有者，后来成长为天角兽公主并接替塞拉斯蒂娅统治小马国。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E7%B4%AB%E6%82%A6",
+  "sourceKind": "wiki"
+ },
+ "甜贝儿": {
+  "en": "Sweetie Belle",
+  "bio": "瑞瑞的妹妹、可爱标记童子军成员，白色独角兽幼驹，嗓音甜美，擅长唱歌与手工；起初还不会魔法，常和伙伴们一起寻找可爱标记。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E7%94%9C%E8%B4%9D%E5%84%BF",
+  "sourceKind": "wiki"
+ },
+ "露娜公主": {
+  "en": "Princess Luna",
+  "bio": "塞拉斯蒂娅公主的妹妹，掌管夜晚与梦境的天角兽；曾因嫉妒被黑暗力量变成梦魇之月，被放逐到月球一千年，获救后回归王室，守护小马的梦。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E9%9C%B2%E5%A8%9C%E5%85%AC%E4%B8%BB",
+  "sourceKind": "wiki"
+ },
+ "塞拉斯蒂娅公主": {
+  "en": "Princess Celestia",
+  "bio": "小马国的统治者、太阳公主，暮光闪闪的导师；数千年来与妹妹露娜共同守护小马国，以智慧、仁慈和长远的眼光引导新一代。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E5%A1%9E%E6%8B%89%E6%96%AF%E8%92%82%E5%A8%85%E5%85%AC%E4%B8%BB",
+  "sourceKind": "wiki"
+ },
+ "斯派克": {
+  "en": "Spike",
+  "bio": "暮光闪闪的幼龙助手兼最亲密的朋友，从小由暮光一家抚养；忠诚、机灵又爱说笑，在多次冒险中用龙火等能力传递消息、化解危机。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E6%96%AF%E6%B4%BE%E5%85%8B",
+  "sourceKind": "wiki"
+ },
+ "和煦光流": {
+  "en": "Cozy Glow",
+  "bio": "外表乖巧的小马幼驹，实际上城府极深、精于算计；曾两次被囚禁，后与提雷克、邪茧女王联手，是第九季的重要反派之一。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E5%92%8C%E7%85%A6%E5%85%89%E6%B5%81",
+  "sourceKind": "wiki"
+ },
+ "小苹花": {
+  "en": "Apple Bloom",
+  "bio": "苹果杰克与麦金塔大哥的妹妹，可爱标记童子军成员；活泼开朗、行动力强，梦想像家族一样在甜苹果园劳作并找到自己的可爱标记。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E5%B0%8F%E8%8B%B9%E8%8A%B1",
+  "sourceKind": "wiki"
+ },
+ "凝心雪儿": {
+  "en": "Flurry Heart",
+  "bio": "银甲闪闪与韵律公主的女儿，生来就是天角兽；拥有极为强大的先天魔法，曾引发魔法失控，是水晶帝国的小公主。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E5%87%9D%E5%BF%83%E9%9B%AA%E5%84%BF",
+  "sourceKind": "wiki"
+ },
+ "瑞瑞": {
+  "en": "Rarity",
+  "bio": "独角兽时装设计师，小马谷精品店的老板，慷慨元素的代表；追求优雅与美，常为朋友制作华丽服装，也是甜贝儿的姐姐。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E7%91%9E%E7%91%9E",
+  "sourceKind": "wiki"
+ },
+ "飞板璐": {
+  "en": "Scootaloo",
+  "bio": "橙色的飞马幼驹，可爱标记童子军成员，崇拜云宝黛茜并梦想成为闪电天马；因翅膀尚未发育好而飞行吃力，但始终乐观勇敢。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E9%A3%9E%E6%9D%BF%E7%92%90",
+  "sourceKind": "wiki"
+ },
+ "云宝黛茜": {
+  "en": "Rainbow Dash",
+  "bio": "蓝色的飞马，自信、直率又爱逞强，忠诚元素的代表；梦想加入闪电天马，飞行速度极快，是首次彩虹音爆的创造者。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E4%BA%91%E5%AE%9D%E9%BB%9B%E8%8C%9C",
+  "sourceKind": "wiki"
+ },
+ "苹果杰克": {
+  "en": "Applejack",
+  "bio": "橘子色的陆马，在甜苹果园经营苹果生意，诚实元素的代表；勤恳务实、看重家人与承诺，经常用实干解决朋友间的麻烦。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E8%8B%B9%E6%9E%9C%E6%9D%B0%E5%85%8B",
+  "sourceKind": "wiki"
+ },
+ "OC": {
+  "en": "Original Character",
+  "bio": "“原创角色”（Original Character）的缩写，指由同人作者自己创造、并非原作官方设定的角色；同人创作中常用来标注这类自设角色。",
+  "source": "维基百科",
+  "url": "https://zh.wikipedia.org/wiki/%E5%8E%9F%E5%89%B5%E8%A7%92%E8%89%B2",
+  "sourceKind": "wiki"
+ },
+ "星光熠熠": {
+  "en": "Starlight Glimmer",
+  "bio": "紫色的独角兽，起初是推行“绝对平等”的反派，夺走其他小马的可爱标记；后来被暮光闪闪感化，成为友谊学院的辅导员与校长。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E6%98%9F%E5%85%89%E7%86%A0%E7%86%A0",
+  "sourceKind": "wiki"
+ },
+ "无序": {
+  "en": "Discord",
+  "bio": "龙马（draconequus）混沌之灵，拥有扭曲现实的能力；最初被封印在石像中，获释后成为麻烦制造者，后来逐渐成为小蝶等人的朋友。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E6%97%A0%E5%BA%8F",
+  "sourceKind": "wiki"
+ },
+ "珠玉冠冠": {
+  "en": "Diamond Tiara",
+  "bio": "小马谷富商“臭钱”的女儿，曾经傲慢刻薄、爱欺负可爱标记童子军；后在母亲与朋友影响下逐渐改变，与白银勺勺是好友。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E7%8F%A0%E7%8E%89%E5%86%A0%E5%86%A0",
+  "sourceKind": "wiki"
+ },
+ "韵律公主": {
+  "en": "Princess Cadance",
+  "bio": "爱之公主，曾是暮光闪闪的保姆；后与银甲闪闪结婚，成为水晶帝国的统治者，并是小马国的公主之一。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E9%9F%B5%E5%BE%8B%E5%85%AC%E4%B8%BB",
+  "sourceKind": "wiki"
+ },
+ "邪茧女王": {
+  "en": "Queen Chrysalis",
+  "bio": "幻形灵的女王，能伪装成任何小马并靠吸收爱意维生；多次策划入侵与小马国作对，是主要反派之一。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E9%82%AA%E8%8C%A7%E5%A5%B3%E7%8E%8B",
+  "sourceKind": "wiki"
+ },
+ "银甲闪闪": {
+  "en": "Shining Armor",
+  "bio": "暮光闪闪的哥哥，皇家守卫队长；严厉可靠、深爱家人，后与韵律公主结婚，成为水晶帝国的王子与守护者。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E9%93%B6%E7%94%B2%E9%97%AA%E9%97%AA",
+  "sourceKind": "wiki"
+ },
+ "小蝶": {
+  "en": "Fluttershy",
+  "bio": "黄色的飞马，温柔善良，热爱动物，善良元素的代表；虽然胆小怕事，但在朋友受到威胁时会鼓起勇气挺身而出。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E5%B0%8F%E8%9D%B6",
+  "sourceKind": "wiki"
+ },
+ "小呆": {
+  "en": "Derpy Hooves",
+  "bio": "灰色、斗鸡眼的天马，最初的“背景小马”之一，因为一场动画失误被粉丝亲切地称为 Derpy Hooves；性格乐观迷糊，是小马谷的邮差，也是小乖的妈妈。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E5%B0%8F%E5%91%86",
+  "sourceKind": "wiki"
+ },
+ "萍琪派": {
+  "en": "Pinkie Pie",
+  "bio": "粉色的陆马，笑声元素的代表，精力充沛、热爱派对和甜点，总能记住小马谷所有小马的生日；看似胡闹，其实十分敏锐地关心朋友。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E8%90%8D%E7%90%AA%E6%B4%BE",
+  "sourceKind": "wiki"
+ },
+ "白银勺勺": {
+  "en": "Silver Spoon",
+  "bio": "灰色的陆马幼驹，头戴银勺发饰，是珠玉冠冠的跟班和好友；起初和珠玉一起嘲笑可爱标记童子军，后来在朋友影响下逐渐成长。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E7%99%BD%E9%93%B6%E5%8B%BA%E5%8B%BA",
+  "sourceKind": "wiki"
+ },
+ "崔克茜": {
+  "en": "Trixie Lulamoon",
+  "bio": "蓝色的独角兽魔术师，自称“伟大而强大的崔克茜”；性格浮夸好胜，曾多次与小马国作对，后与星光熠熠成为好友。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E5%B4%94%E5%85%8B%E8%8C%9C",
+  "sourceKind": "wiki"
+ },
+ "幻形灵": {
+  "en": "Changelings",
+  "bio": "能变换形态的虫马种族，外形近似黑色小马与昆虫的结合；原本以邪茧女王为首吸收爱意，后来在索拉克斯带领下学会分享友谊。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E5%B9%BB%E5%BD%A2%E7%81%B5",
+  "sourceKind": "wiki"
+ },
+ "提雷克": {
+  "en": "Lord Tirek",
+  "bio": "半人马反派，能吸收小马和其他生物的魔法；曾多次试图夺走小马国的魔法，是主要威胁之一。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E6%8F%90%E9%9B%B7%E5%85%8B",
+  "sourceKind": "wiki"
+ },
+ "小乖": {
+  "en": "Dinky Doo",
+  "bio": "小呆的女儿，灰色独角兽幼驹，年纪虽小却拥有惊人的魔法天赋；天真活泼，常与可爱标记童子军和甜贝儿一起活动。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E5%B0%8F%E4%B9%96",
+  "sourceKind": "wiki"
+ },
+ "余晖烁烁": {
+  "en": "Sunset Shimmer",
+  "bio": "塞拉斯蒂娅公主的前学生，独角兽；在《小马国女孩》中穿过魔镜进入人类世界，最初是反派，后来改过自新，成为坎特拉高中“虹爆”乐队的吉他手。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E4%BD%99%E6%99%96%E7%83%81%E7%83%81",
+  "sourceKind": "wiki"
+ },
+ "oc:聂克丝": {
+  "en": "Nyx (OC)",
+  "bio": "同人小说《逝罪》系列中的原创角色：一只紫色的小天角兽，由暮光闪闪收养，身世与黑魔法有关；在《逝罪》及其多部续作中登场。",
+  "source": "本站作品标签",
+  "url": "",
+  "sourceKind": "site"
+ },
+ "车厘子": {
+  "en": "Cheerilee",
+  "bio": "小马谷学校的教师，紫色的陆马；耐心负责，教导幼驹们知识与友爱，是小苹花、甜贝儿和飞板璐等人的老师。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E8%BD%A6%E5%8E%98%E5%AD%90",
+  "sourceKind": "wiki"
+ },
+ "史密斯婆婆": {
+  "en": "Granny Smith",
+  "bio": "苹果家族的大家长，苹果杰克、麦金塔大哥和小苹花的祖母；年高却硬朗，常讲述家族历史与故事。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E5%8F%B2%E5%AF%86%E6%96%AF%E5%A9%86%E5%A9%86",
+  "sourceKind": "wiki"
+ },
+ "狂风暗影": {
+  "en": "Tempest Shadow",
+  "bio": "《小马宝莉大电影》中的独角兽，曾为风暴大王效力，外表冷酷严厉，实际也有柔软的一面；本名“灵光小莓”。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E7%8B%82%E9%A3%8E%E6%9A%97%E5%BD%B1",
+  "sourceKind": "wiki"
+ },
+ "天琴心弦": {
+  "en": "Lyra Heartstrings",
+  "bio": "小马谷的独角兽，音乐爱好者，擅长弹奏竖琴；性格随和古怪，对“人类”话题格外着迷，是小马谷知名背景小马之一。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E5%A4%A9%E7%90%B4%E5%BF%83%E5%BC%A6",
+  "sourceKind": "wiki"
+ },
+ "oc:落雪": {
+  "en": "OC",
+  "bio": "本站同人作品中的原创角色，常出现在《聂克斯的故事：风中的雪花》《仲夏夜·星之梦》等作品中，与聂克丝关系密切；公开百科暂无收录。",
+  "source": "本站作品标签",
+  "url": "",
+  "sourceKind": "site"
+ },
+ "泽科拉": {
+  "en": "Zecora",
+  "bio": "居住在永恒自由森林小屋里的斑马，擅长草药与解药，说话喜欢押韵；起初被小马谷居民误解，后来成为大家信任的朋友。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E6%B3%BD%E7%A7%91%E6%8B%89",
+  "sourceKind": "wiki"
+ },
+ "黑晶王": {
+  "en": "King Sombra",
+  "bio": "水晶帝国曾经的暴君，使用黑魔法与恐惧统治；被封印千年后卷土重来，是第三季的重要反派。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E9%BB%91%E6%99%B6%E7%8E%8B",
+  "sourceKind": "wiki"
+ },
+ "曙光莹莹": {
+  "en": "Sunburst",
+  "bio": "星光熠熠幼时的好友，才华出众的独角兽法师；早年赴中心城学习魔法，后来回到小镇与星光重逢，帮助她理解友谊。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E6%9B%99%E5%85%89%E8%8E%B9%E8%8E%B9",
+  "sourceKind": "wiki"
+ },
+ "小霸王": {
+  "en": "Button Mash",
+  "bio": "小马谷的幼驹，热爱电子游戏与游戏机，性格善良憨厚；因同人作品而拥有很高人气，是背景小马中的知名角色。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E5%B0%8F%E9%9C%B8%E7%8E%8B",
+  "sourceKind": "wiki"
+ },
+ "神秘博士": {
+  "en": "Doctor Whooves",
+  "bio": "棕色陆马，鬃毛参考了《神秘博士》角色的造型，可爱标记是沙漏；英文名常称 Doctor Whooves 或 Time Turner，是粉丝喜爱的背景小马。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E7%A5%9E%E7%A7%98%E5%8D%9A%E5%A3%AB",
+  "sourceKind": "wiki"
+ },
+ "糖糖": {
+  "en": "Bon Bon",
+  "bio": "米色陆马，天琴心弦的亲密室友与好友；表面是糖店店员，暗地里曾是小马国特工，英文名真名为 Sweetie Drops。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E7%B3%96%E7%B3%96",
+  "sourceKind": "wiki"
+ },
+ "莉月": {
+  "en": "Lilymoon",
+  "bio": "《小马镇谜案》系列小说中的角色，年轻的小马，在故事里与可爱标记童子军一同调查神秘事件。",
+  "source": "萌娘百科",
+  "url": "https://mzh.moegirl.org.cn/%E8%8E%89%E6%9C%88%28%E5%BD%A9%E8%99%B9%E5%B0%8F%E9%A9%AC%29",
+  "sourceKind": "wiki"
+ },
+ "鸿羽": {
+  "en": "Featherweight",
+  "bio": "小马谷的飞马幼驹，身形轻盈，是幼驹中的背景角色之一；常出现在学校与可爱标记童子军相关场景。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E9%B8%BF%E7%BE%BD",
+  "sourceKind": "wiki"
+ },
+ "轰隆": {
+  "en": "Bulk Biceps",
+  "bio": "白色、肌肉发达的飞马，声音尖细，热衷于健身和展示力量；性格热心又爱面子，是闪电天马学院的学员之一。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E8%BD%B0%E9%9A%86",
+  "sourceKind": "wiki"
+ },
+ "大麦哥": {
+  "en": "Big McIntosh",
+  "bio": "苹果家族的长子，苹果杰克与小苹花的大哥，红色大个陆马；沉默寡言、任劳任怨，口头禅是“小意思”（Eeyup），后来与糖蓓儿相恋成婚。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E9%BA%A6%E9%87%91%E5%A1%94%E5%A4%A7%E5%93%A5",
+  "sourceKind": "wiki"
+ },
+ "蜗蜗": {
+  "en": "Snails",
+  "bio": "小马谷的陆马幼驹，戴眼镜、动作慢吞吞，和剪剪是好朋友；性格天真，常成为搞笑场景的主角。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E8%9C%97%E8%9C%97",
+  "sourceKind": "wiki"
+ },
+ "隙日": {
+  "en": "Sunburst",
+  "bio": "星光熠熠的童年好友，天赋极高的独角兽法师；曾因可爱标记离开友人，后在友谊学院与星光和解，是一名学者型角色。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E6%9B%99%E5%85%89%E8%8E%B9%E8%8E%B9",
+  "sourceKind": "wiki"
+ },
+ "oc:靛蓝阴云": {
+  "en": "OC",
+  "bio": "本站原创同人角色，出现在《碎片最终的尽头》《未来时光的生活碎片》等作品中，与小苹花、甜贝儿、飞板璐等幼驹有交集；公开百科暂无收录。",
+  "source": "本站作品标签",
+  "url": "",
+  "sourceKind": "site"
+ },
+ "油嘴": {
+  "en": "Flim",
+  "bio": "流浪的独角兽推销商，与搭档滑舌一起四处兜售“奇妙产品”，实际上是两个爱耍花招的骗子；口才极佳。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E6%B2%B9%E5%98%B4",
+  "sourceKind": "wiki"
+ },
+ "滑舌": {
+  "en": "Flam",
+  "bio": "油嘴的兄弟兼骗术搭档，同样巧舌如簧；兄弟俩常设计骗局，却屡屡被小马谷的朋友们识破。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E6%BB%91%E8%88%8C",
+  "sourceKind": "wiki"
+ },
+ "珀月": {
+  "en": "Ambermoon",
+  "bio": "《小马镇谜案》系列小说中的角色，与莉月有亲缘关系，在小马谷的神秘事件中登场。",
+  "source": "萌娘百科",
+  "url": "https://mzh.moegirl.org.cn/%E7%8F%80%E6%9C%88%28%E5%BD%A9%E8%99%B9%E5%B0%8F%E9%A9%AC%29",
+  "sourceKind": "wiki"
+ },
+ "糖蓓儿": {
+  "en": "Sugar Belle",
+  "bio": "独角兽面包师，曾生活在星光熠熠建立的村庄；擅长烘焙甜点，后来搬到小马谷，与麦金塔大哥相恋并结婚。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E7%B3%96%E8%93%93%E5%84%BF",
+  "sourceKind": "wiki"
+ },
+ "风暴大王": {
+  "en": "Storm King",
+  "bio": "《小马宝莉大电影》的主要反派，风暴之王，率领风暴生物入侵小马国；后被打败并遭到石化。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E9%A3%8E%E6%9A%B4%E5%A4%A7%E7%8E%8B",
+  "sourceKind": "wiki"
+ },
+ "加鲁斯": {
+  "en": "Gallus",
+  "bio": "狮鹫幼驹，友谊学院的学生、年轻一代六人组之一；起初孤僻好强，后来学会信任朋友，并投身狮鹫家乡的重建。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E5%8A%A0%E9%B2%81%E6%96%AF",
+  "sourceKind": "wiki"
+ },
+ "芭布斯": {
+  "en": "Babs Seed",
+  "bio": "苹果杰克亲戚家的陆马幼驹，从曼哈顿来小马谷时曾被珠玉冠冠欺负；加入可爱标记童子军后逐渐变得勇敢自信。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E8%8A%AD%E5%B8%83%E6%96%AF",
+  "sourceKind": "wiki"
+ },
+ "Generation_5": {
+  "en": "Generation 5",
+  "bio": "《小马宝莉》第五代作品，包括《新世代》电影与后续剧集，以小马利亚分裂后三族互不往来、晴光为了重聚小马而踏上冒险为开端。",
+  "source": "维基百科",
+  "url": "https://zh.wikipedia.org/wiki/My_Little_Pony%3A_A_New_Generation",
+  "sourceKind": "wiki"
+ },
+ "天星公主": {
+  "en": "Princess Skystar",
+  "bio": "海马利亚诺沃女王的女儿，开朗健谈；在《小马宝莉大电影》中离开海底，和主角们一同对抗风暴大王。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E5%A4%A9%E6%98%9F%E5%85%AC%E4%B8%BB",
+  "sourceKind": "wiki"
+ },
+ "奥瑟蕾丝": {
+  "en": "Ocellus",
+  "bio": "幻形灵幼驹，友谊学院的学生、年轻一代六人组之一；性格羞涩、热爱读书，是幻形灵不再靠吸食爱意生活后的新一代代表。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E5%A5%A5%E7%91%9F%E8%95%BE%E4%B8%9D",
+  "sourceKind": "wiki"
+ },
+ "梦魇之月": {
+  "en": "Nightmare Moon",
+  "bio": "露娜公主因嫉妒与孤独被黑暗力量侵蚀后变成的形态；被放逐到月亮千年，重返后曾企图永远让夜晚降临。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E6%A2%A6%E9%AD%87%E4%B9%8B%E6%9C%88",
+  "sourceKind": "wiki"
+ },
+ "纠纠": {
+  "en": "Twist",
+  "bio": "小马谷的独角兽幼驹，曾经是可爱标记童子军的第一位成员，后因得知自己不擅手工而离开；喜欢辫子与甜点。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E7%BA%A0%E7%BA%A0",
+  "sourceKind": "wiki"
+ },
+ "红心护士": {
+  "en": "Nurse Redheart",
+  "bio": "小马谷医院的护士，温柔尽责，常照顾生病受伤的小马，是著名的背景小马之一。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E7%BA%A2%E5%BF%83%E6%8A%A4%E5%A3%AB",
+  "sourceKind": "wiki"
+ },
+ "苹果家族": {
+  "en": "Apple family",
+  "bio": "小马谷甜苹果园里的庞大家族，成员多以苹果或秋天相关词汇命名；以勤劳、团结和热情待客闻名，苹果杰克一家是其中的核心。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E8%8B%B9%E6%9E%9C%E5%AE%B6%E6%97%8F",
+  "sourceKind": "wiki"
+ },
+ "蔷薇": {
+  "en": "Roseluck",
+  "bio": "小马谷的陆马花商，名字常作 Roseluck；经营花摊，和百合、雏菊是好友，容易为小事惊慌。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E8%94%B7%E8%96%87",
+  "sourceKind": "wiki"
+ },
+ "诺沃女王": {
+  "en": "Queen Novo",
+  "bio": "《小马宝莉大电影》中海马利亚的女王，天星公主与银溪的母亲；拥有能让人变成海马的魔法珍珠，起初对陆地来客并不信任。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E8%AF%BA%E6%B2%83%E5%A5%B3%E7%8E%8B",
+  "sourceKind": "wiki"
+ },
+ "辉麦": {
+  "en": "Bright Mac",
+  "bio": "苹果杰克的父亲，本名 Bright Macintosh（常称 Bright Mac）；性格温柔幽默，与梨家族的梨黄油相爱成婚，很早就离开了人世。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E8%BE%89%E9%BA%A6",
+  "sourceKind": "wiki"
+ },
+ "金梨果酱": {
+  "en": "Pear Butter",
+  "bio": "苹果杰克的母亲，梨家族的女儿，本名 Pear Butter；与辉麦相爱后加入苹果家族，温柔善良，已经去世。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E9%87%91%E6%A2%A8%E6%9E%9C%E9%85%B1",
+  "sourceKind": "wiki"
+ },
+ "闪电天马": {
+  "en": "Wonderbolts",
+  "bio": "小马国最负盛名的飞行表演队，成员动作迅捷、配合默契；飞火是队长，云宝黛茜一直梦想加入其中。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E9%97%AA%E7%94%B5%E5%A4%A9%E9%A9%AC",
+  "sourceKind": "wiki"
+ },
+ "机械甜贝儿": {
+  "en": "Sweetie Bot",
+  "bio": "粉丝同人设定中的“机械甜贝儿”（Sweetie Bot），是把甜贝儿改造成机器人的二次创作形象，源自《友谊就是魔法》同人文化；并非原作正剧角色。",
+  "source": "本站作品标签",
+  "url": "",
+  "sourceKind": "site"
+ },
+ "DJ-3号": {
+  "en": "DJ Pon-3",
+  "bio": "小马谷的 DJ，正式名称常作 DJ Pon-3／Vinyl Scratch，白色独角兽，戴墨镜、蓝发；在派对和音乐演出中担任 DJ，是极具人气的背景小马。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/DJ-3%E5%8F%B7",
+  "sourceKind": "wiki"
+ },
+ "Sunny_Starscout": {
+  "en": "Sunny Starscout",
+  "bio": "《小马宝莉：新世代》的主角，陆马（后成为天角兽），在滨海湾经营冰沙摊；坚信三族能够重新成为朋友，并踏上寻找魔法的冒险。",
+  "source": "MLP Wiki（Fandom）",
+  "url": "https://mlp.fandom.com/wiki/Sunny_Starscout",
+  "sourceKind": "wiki"
+ },
+ "Zipp_Storm": {
+  "en": "Zipp Storm",
+  "bio": "第五代角色，飞马、西风高地公主，勇敢独立、热爱运动与飞行，也是皮皮公主的姐姐；在《新世代》中帮助晴光寻找魔力。",
+  "source": "MLP Wiki（Fandom）",
+  "url": "https://mlp.fandom.com/wiki/Zipp_Storm",
+  "sourceKind": "wiki"
+ },
+ "oc:云掩": {
+  "en": "OC",
+  "bio": "本站同人作品中的原创角色，出现在《彩虹工厂第二部：天马设备》《彩虹工厂：往昔组件》等作品中；公开百科暂无收录。",
+  "source": "本站作品标签",
+  "url": "",
+  "sourceKind": "site"
+ },
+ "oc:冬青": {
+  "en": "OC",
+  "bio": "本站原创同人角色，出现在《黑暗萌芽》《红萍之恋》等作品中，与小苹花等可爱标记童子军成员共同登场；公开百科暂无收录。",
+  "source": "本站作品标签",
+  "url": "",
+  "sourceKind": "site"
+ },
+ "oc:克里斯": {
+  "en": "OC",
+  "bio": "本站原创同人角色，出现在《我的小马驹：幻形之令》《光流之女》等长篇同人作品中；公开百科暂无收录。",
+  "source": "本站作品标签",
+  "url": "",
+  "sourceKind": "site"
+ },
+ "oc:太阳斗篷": {
+  "en": "OC",
+  "bio": "本站同人作品中的原创角色，出现在《抛出国外》及其修改版中，与可爱标记童子军一同冒险；公开百科暂无收录。",
+  "source": "本站作品标签",
+  "url": "",
+  "sourceKind": "site"
+ },
+ "oc:奇思点点": {
+  "en": "OC",
+  "bio": "本站原创同人角色，出现在《时间魔法》系列中，与凝心雪儿等角色有互动；公开百科暂无收录。",
+  "source": "本站作品标签",
+  "url": "",
+  "sourceKind": "site"
+ },
+ "oc:奋进欢心": {
+  "en": "OC",
+  "bio": "本站原创同人角色，出自《蓝天随笔》等作品，与可爱标记童子军及其他 OC 一同登场；公开百科暂无收录。",
+  "source": "本站作品标签",
+  "url": "",
+  "sourceKind": "site"
+ },
+ "oc:彩虹熠熠": {
+  "en": "OC",
+  "bio": "本站原创同人角色，出现在《可爱军团之旅——“桃”之妖妖》《我成为了甜心宝宝？》等作品中；公开百科暂无收录。",
+  "source": "本站作品标签",
+  "url": "",
+  "sourceKind": "site"
+ },
+ "oc:流光凝华": {
+  "en": "OC",
+  "bio": "本站原创同人角色，出现在《小马宝莉：风雪与辉》系列中，与凝心雪儿、和煦光流等角色有情感纠葛；公开百科暂无收录。",
+  "source": "本站作品标签",
+  "url": "",
+  "sourceKind": "site"
+ },
+ "oc:白银诗诗": {
+  "en": "OC",
+  "bio": "本站原创同人角色，出现在《黑暗萌芽》《红萍之恋》等作品中，与小苹花等角色共同登场；公开百科暂无收录。",
+  "source": "本站作品标签",
+  "url": "",
+  "sourceKind": "site"
+ },
+ "oc:神锋无形": {
+  "en": "OC",
+  "bio": "本站原创同人角色，出现在《【Minecraft 神秘时代 × MLP】友谊魔法学的诞生》等跨界同人作品中；公开百科暂无收录。",
+  "source": "本站作品标签",
+  "url": "",
+  "sourceKind": "site"
+ },
+ "oc:蓝天璀璨": {
+  "en": "OC",
+  "bio": "本站原创同人角色，出自《蓝天随笔》《蓝天璀璨的超抽象画集》等作品，是带有强烈作者个人色彩的 OC；公开百科暂无收录。",
+  "source": "本站作品标签",
+  "url": "",
+  "sourceKind": "site"
+ },
+ "oc:霓虹灿灿": {
+  "en": "OC",
+  "bio": "本站原创同人角色，出现在《时间魔法》系列中，与奇思点点等角色一同登场；公开百科暂无收录。",
+  "source": "本站作品标签",
+  "url": "",
+  "sourceKind": "site"
+ },
+ "冠梨": {
+  "en": "Grand Pear",
+  "bio": "苹果杰克的外祖父，梨家族的大家长 Grand Pear；因苹果与梨两家的世仇，曾带家人离开小马谷，后来与苹果家族和解。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E5%86%A0%E6%A2%A8",
+  "sourceKind": "wiki"
+ },
+ "卡普尔": {
+  "en": "Capper",
+  "bio": "《小马宝莉大电影》中的阿比西尼亚猫，曾是九流镇的骗子，后帮助暮光闪闪一行对抗风暴大王；口才出众。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E5%8D%A1%E6%99%AE%E5%B0%94",
+  "sourceKind": "wiki"
+ },
+ "双钻": {
+  "en": "Double Diamond",
+  "bio": "星光熠熠“平等村”的前居民，起初是她的追随者；失去可爱标记后幡然醒悟，帮助主角们推翻星光旧日统治，后来成为滑雪好手。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E5%8F%8C%E9%92%BB",
+  "sourceKind": "wiki"
+ },
+ "可可·帕梅": {
+  "en": "Coco Pommel",
+  "bio": "独角兽时装助手，曾为瑞瑞工作；害羞、勤奋、善良，在瑞瑞的帮助下学会为自己争取机会。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E5%8F%AF%E5%8F%AF%C2%B7%E5%B8%95%E6%A2%85",
+  "sourceKind": "wiki"
+ },
+ "塞壬": {
+  "en": "The Dazzlings",
+  "bio": "又称“炫惑组合”（Dazzlings），由艾达琪、阿莉娅、索娜塔三位海妖组成；在《小马国女孩：彩虹摇滚》中用歌声控制人心、吸收负面能量。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E5%A1%9E%E5%A3%AC",
+  "sourceKind": "wiki"
+ },
+ "天马无畏": {
+  "en": "Daring Do",
+  "bio": "畅销冒险小说作家 A.K. Yearling 笔下（也是她自己）的探险英雄；勇敢机智、四处寻宝，是云宝黛茜最崇拜的偶像。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E5%A4%A9%E9%A9%AC%E6%97%A0%E7%95%8F",
+  "sourceKind": "wiki"
+ },
+ "奥塔维亚": {
+  "en": "Octavia Melody",
+  "bio": "小马谷的大提琴演奏家，灰色陆马，举止优雅；和 DJ Pon-3 是室友，两人性格反差很大的好友组合。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E5%A5%A5%E5%A1%94%E7%BB%B4%E4%BA%9A",
+  "sourceKind": "wiki"
+ },
+ "暗焰": {
+  "en": "Ember",
+  "bio": "小龙族的公主，后来成为龙族领主；起初严肃好强，在穗龙的帮助下学会友谊，并带领龙族改变传统。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E6%9A%97%E7%84%B0",
+  "sourceKind": "wiki"
+ },
+ "沙坝": {
+  "en": "Sandbar",
+  "bio": "陆马幼驹，来自小马谷，性格随和慵懒；友谊学院的学生、年轻一代六人组之一，擅长冲浪。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E6%B2%99%E5%9D%9D",
+  "sourceKind": "wiki"
+ },
+ "流星": {
+  "en": "Soarin",
+  "bio": "闪电天马成员，云宝黛茜的队友与朋友；性格温和、食量很大，在飞行表演中担任重要位置。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E6%B5%81%E6%98%9F",
+  "sourceKind": "wiki"
+ },
+ "灵光小莓": {
+  "en": "Fizzlepop Berrytwist",
+  "bio": "狂风暗影的本名，源自《小马宝莉大电影》设定；这个名字代表她成为风暴大王部下之前的真实身份。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E7%8B%82%E9%A3%8E%E6%9A%97%E5%BD%B1",
+  "sourceKind": "wiki"
+ },
+ "白马王子": {
+  "en": "Prince Blueblood",
+  "bio": "小马国贵族 Prince Blueblood（蓝血王子），塞拉斯蒂娅公主的远亲；外表英俊但自恋挑剔，曾在盛大舞会上让瑞瑞大失所望。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E8%93%9D%E8%A1%80%E7%8E%8B%E5%AD%90",
+  "sourceKind": "wiki"
+ },
+ "秋烨": {
+  "en": "Autumn Blaze",
+  "bio": "麒麟村的麒麟，因不满村子压抑情绪的传统而离开；性格活泼健谈，在苹果杰克和小蝶的帮助下让麒麟们重新学会表达情感。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E7%A7%8B%E7%83%A8",
+  "sourceKind": "wiki"
+ },
+ "约娜": {
+  "en": "Yona",
+  "bio": "来自亚克斯坦的牦牛幼驹，友谊学院学生、年轻一代六人组之一；身材高大却性格温柔，重视友谊。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E7%BA%A6%E5%A8%9C",
+  "sourceKind": "wiki"
+ },
+ "蛋糕先生": {
+  "en": "Mr. Cake",
+  "bio": "小马谷方糖甜点屋的老板，与蛋糕太太一起经营甜品店；性格憨厚，是双胞胎奶油蛋糕与南瓜蛋糕的爸爸。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E8%9B%8B%E7%B3%95%E5%85%88%E7%94%9F",
+  "sourceKind": "wiki"
+ },
+ "赛蕾丝蒂娅": {
+  "en": "Princess Celestia",
+  "bio": "塞拉斯蒂娅公主的另一种译名，即小马国的太阳公主，暮光闪闪的老师。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E5%A1%9E%E6%8B%89%E6%96%AF%E8%92%82%E5%A8%85%E5%85%AC%E4%B8%BB",
+  "sourceKind": "wiki"
+ },
+ "雷鸣飞飞": {
+  "en": "Lightning Dust",
+  "bio": "飞马学员，飞行技术出众却好胜轻率；在闪电天马学院与云宝黛茜成为竞争对手，曾因鲁莽酿成危险。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E9%9B%B7%E9%B8%A3%E9%A3%9E%E9%A3%9E",
+  "sourceKind": "wiki"
+ },
+ "飞火": {
+  "en": "Spitfire",
+  "bio": "闪电天马的队长，飞行学院教官；严格又公正，外表凶悍，是云宝黛茜敬重的偶像。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E9%A3%9E%E7%81%AB",
+  "sourceKind": "wiki"
+ },
+ "莺歌夜曲": {
+  "en": "Songbird Serenade",
+  "bio": "《小马宝莉大电影》中的飞马流行歌手，在坎特洛特友谊节上压轴演出；拥有极高人气，歌声动人。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E8%8E%BA%E6%AD%8C%E5%A4%9C%E6%9B%B2",
+  "sourceKind": "wiki"
+ },
+ "Izzy_Moonbow": {
+  "en": "Izzy Moonbow",
+  "bio": "第五代角色，活泼开朗的独角兽，热衷手工与创造发明；在《新世代》中第一个与晴光结伴同行。",
+  "source": "MLP Wiki（Fandom）",
+  "url": "https://mlp.fandom.com/wiki/Izzy_Moonbow",
+  "sourceKind": "wiki"
+ },
+ "Pipp_Petals": {
+  "en": "Pipp Petals",
+  "bio": "第五代角色，飞马公主、西风高地的社交媒体明星，喜欢唱歌、化妆与分享生活；性格外向又有点虚荣。",
+  "source": "MLP Wiki（Fandom）",
+  "url": "https://mlp.fandom.com/wiki/Pipp_Petals",
+  "sourceKind": "wiki"
+ },
+ "SCP基金会": {
+  "en": "SCP Foundation",
+  "bio": "源自 SCP 基金会协作小说项目的虚构组织，以“收容、控制、保护”异常事物为宗旨；本标签表示与 SCP 设定联动的跨界同人作品。",
+  "source": "维基百科",
+  "url": "https://zh.wikipedia.org/wiki/SCP%E5%9F%BA%E9%87%91%E4%BC%9A",
+  "sourceKind": "wiki"
+ },
+ "人类暮光": {
+  "en": "Sci-Twi",
+  "bio": "《小马国女孩》中人类世界的暮光闪闪，通常被称为 Sci-Twi；原本内向专注科学，后来在友谊大赛事件后转学并学会拥抱友谊。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E4%BA%BA%E7%B1%BB%E6%9A%AE%E5%85%89%E9%97%AA%E9%97%AA",
+  "sourceKind": "wiki"
+ },
+ "冥影": {
+  "en": "Stygian",
+  "bio": "远古时代的独角兽，曾因嫉妒与误解被黑暗吞噬，成为“暗影魔驹”；后来被小马国主角们救赎，与六位先贤重归于好。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E5%86%A5%E5%BD%B1",
+  "sourceKind": "wiki"
+ },
+ "剪剪": {
+  "en": "Snips",
+  "bio": "小马谷的陆马幼驹，和蜗蜗是形影不离的朋友；淘气又爱恶作剧，常和蜗蜗一起惹出麻烦。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E5%89%AA%E5%89%AA",
+  "sourceKind": "wiki"
+ },
+ "劳伦": {
+  "en": "Lauren Faust",
+  "bio": "《小马宝莉：友谊就是魔法》的系列创作者与执行制作人 Lauren Faust，负责构建该系列的世界观与主要角色；也是《小马国女孩》的创作参与者。",
+  "source": "维基百科",
+  "url": "https://zh.wikipedia.org/wiki/%E5%8A%B3%E4%BC%A6%C2%B7%E6%B5%AE%E5%A3%AB%E5%BE%B7",
+  "sourceKind": "wiki"
+ },
+ "午夜闪闪": {
+  "en": "Midnight Sparkle",
+  "bio": "《小马国女孩：友谊大赛》中人类暮光吸收魔法后变身的暗黑形态；力量失控并制造传送门，最终被余晖烁烁的友谊唤醒。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E5%8D%88%E5%A4%9C%E9%97%AA%E9%97%AA",
+  "sourceKind": "wiki"
+ },
+ "厄里斯公主": {
+  "en": "Princess Eris",
+  "bio": "IDW 小马国漫画中的反派角色，来自镜像世界的混沌公主，与无序有渊源；曾策划夺取露娜公主的魔力。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E5%8E%84%E9%87%8C%E6%96%AF%E5%85%AC%E4%B8%BB",
+  "sourceKind": "wiki"
+ },
+ "吉达": {
+  "en": "Gilda",
+  "bio": "狮鹫岩的雌性狮鹫，脾气倔强、爱逞强；曾与云宝黛茜在少年时期相识，后来在云宝的帮助下与旧友和好。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E5%90%89%E8%BE%BE",
+  "sourceKind": "wiki"
+ },
+ "娲娲": {
+  "en": "OC / 同人设定",
+  "bio": "《蜗蜗1/2》等同人作品中的原创角色，是蜗蜗在魔法影响下变成的雌驹身份，容貌与身份出众；公开百科无收录，属同人自设。",
+  "source": "本站作品标签",
+  "url": "",
+  "sourceKind": "site"
+ },
+ "小薇": {
+  "en": "Ponyville Mysteries character",
+  "bio": "《小马镇谜案》系列小说的角色，一只年轻的飞马，与小马谷的同学们相处融洽。",
+  "source": "萌娘百科",
+  "url": "https://mzh.moegirl.org.cn/%E5%B0%8F%E8%96%87%28%E5%BD%A9%E8%99%B9%E5%B0%8F%E9%A9%AC%29",
+  "sourceKind": "wiki"
+ },
+ "希望辐光": {
+  "en": "Radiant Hope",
+  "bio": "IDW 漫画角色，原本是水晶帝国的小马，与黑晶王有很深的羁绊；温柔善良，在故事中扮演拯救与希望的角色。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E5%B8%8C%E6%9C%9B%E8%BE%90%E5%85%89",
+  "sourceKind": "wiki"
+ },
+ "星迹": {
+  "en": "背景角色",
+  "bio": "小马国动画第七季中的背景角色；公开百科只有简短记录，同人作品常自由发挥其设定。",
+  "source": "本站作品标签",
+  "url": "",
+  "sourceKind": "site"
+ },
+ "晴天": {
+  "en": "背景角色",
+  "bio": "小马国动画第九季出现的背景角色；公开百科暂无完整独立词条，同人作品中的性格多为作者自设。",
+  "source": "本站作品标签",
+  "url": "",
+  "sourceKind": "site"
+ },
+ "暗影魔驹": {
+  "en": "Pony of Shadows",
+  "bio": "远古反派，由冥影被黑暗力量吞噬后形成；拥有强大阴影魔法，最终被主角们与六位先贤合力净化。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E6%9A%97%E5%BD%B1%E9%AD%94%E9%A9%B9",
+  "sourceKind": "wiki"
+ },
+ "月亮舞": {
+  "en": "Moondancer",
+  "bio": "暮光闪闪在中心城的童年好友、独角兽学者；曾因暮光缺席派对而心存芥蒂，后来与暮光和解。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E6%9C%88%E4%BA%AE%E8%88%9E",
+  "sourceKind": "wiki"
+ },
+ "柠趣": {
+  "en": "Lemon Zest",
+  "bio": "《小马国女孩》中水晶预科学院的学生，Shadowbolts 成员；电吉他手，性格直率、热爱音乐。",
+  "source": "MLP Wiki（Fandom）",
+  "url": "https://mlp.fandom.com/wiki/Lemon_Zest",
+  "sourceKind": "wiki"
+ },
+ "格鲁伯": {
+  "en": "Grubber",
+  "bio": "《小马宝莉大电影》中风暴大王的手下，风暴生物；贪吃又胆小，负责看守狂风暗影。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E6%A0%BC%E9%B2%81%E4%BC%AF",
+  "sourceKind": "wiki"
+ },
+ "洛芙蹄阿姨": {
+  "en": "Auntie Lofty",
+  "bio": "小蝶的长辈、风仙子一家的阿姨，性格洒脱爽朗；与霍乐迪姑姑是一对伴侣，在后期剧集照顾小蝶的弟弟妹妹。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E6%B4%9B%E8%8A%99%E8%B9%84%E9%98%BF%E5%A7%A8",
+  "sourceKind": "wiki"
+ },
+ "满贯": {
+  "en": "背景角色",
+  "bio": "小马国动画第八季出现的背景角色；公开百科暂无完整词条，本站作品将其作为配角使用。",
+  "source": "本站作品标签",
+  "url": "",
+  "sourceKind": "site"
+ },
+ "澳宝": {
+  "en": "Opal",
+  "bio": "瑞瑞养的白色波斯猫，挑剔又高冷，常和瑞瑞形影不离；是小马国动画中的动物角色之一。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E6%BE%B3%E5%AE%9D",
+  "sourceKind": "wiki"
+ },
+ "特拉玛尔": {
+  "en": "Terramar",
+  "bio": "银溪的弟弟，海马与骏鹰混血少年；起初对陆地生活不感兴趣，后来在友谊学院与大家的帮助下逐渐打开心扉。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E7%89%B9%E6%8B%89%E7%8E%9B%E5%B0%94",
+  "sourceKind": "wiki"
+ },
+ "瑞雯": {
+  "en": "Raven Inkwell",
+  "bio": "塞拉斯蒂娅公主的私人助理，英文名 Raven Inkwell；负责整理文件、安排日程，在漫画中也有活跃表现。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E7%91%9E%E9%9B%AF",
+  "sourceKind": "wiki"
+ },
+ "白胡子星璇": {
+  "en": "Starswirl the Bearded",
+  "bio": "小马国古代最伟大的法师之一，六位先贤的领袖；长着长白胡须，曾发明传送魔法并留下诸多传说，第七季回归。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E7%99%BD%E8%83%A1%E5%AD%90%E6%98%9F%E7%92%87",
+  "sourceKind": "wiki"
+ },
+ "皮皮": {
+  "en": "Pipsqueak",
+  "bio": "小马谷的幼驹 Pipsqueak，带有口音、梦想成为海盗；常和可爱标记童子军等同学一起出场，也曾在噩梦夜大显身手。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E7%9A%AE%E7%9A%AE",
+  "sourceKind": "wiki"
+ },
+ "破灭之阳": {
+  "en": "Daybreaker",
+  "bio": "塞拉斯蒂娅公主在暴怒或黑化时呈现的形态，象征太阳的破坏面；在 IDW 漫画与《噩梦骑士》故事中登场。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E7%A0%B4%E7%81%AD%E4%B9%8B%E9%98%B3",
+  "sourceKind": "wiki"
+ },
+ "紫水晶": {
+  "en": "Amethyst Star",
+  "bio": "小马谷的独角兽，常被称为 Amethyst Star 或 Sparkler；是背景小马之一，曾帮忙照看幼驹、参与小马谷活动。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E7%B4%AB%E6%B0%B4%E6%99%B6",
+  "sourceKind": "wiki"
+ },
+ "翩飞": {
+  "en": "Flitter",
+  "bio": "小马谷的飞马背景角色，外形与云宝相似；常与云宝、雷纹等人一起出现，是亲和力十足的小马。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E7%BF%A9%E9%A3%9E",
+  "sourceKind": "wiki"
+ },
+ "萝卜尖": {
+  "en": "Carrot Top",
+  "bio": "小马谷的陆马胡萝卜农夫，后官方名称为 Golden Harvest；性格勤劳开朗，是小呆的好友。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E8%90%9D%E5%8D%9C%E5%B0%96",
+  "sourceKind": "wiki"
+ },
+ "薄暮微光": {
+  "en": "Twilight Velvet",
+  "bio": "暮光闪闪的母亲，英文名 Twilight Velvet；作家兼小马国名门，与夜光闪闪一同养育了暮光闪闪和银甲闪闪。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E8%96%84%E6%9A%AE%E5%BE%AE%E5%85%89",
+  "sourceKind": "wiki"
+ },
+ "西拉诺船长": {
+  "en": "Captain Celaeno",
+  "bio": "《小马宝莉大电影》中的海盗船长，一只雌性鹦鹉；起初为风暴大王运送货物，后来帮助主角们反抗风暴大王。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E8%A5%BF%E6%8B%89%E8%AF%BA%E8%88%B9%E9%95%BF",
+  "sourceKind": "wiki"
+ },
+ "酸梅酒": {
+  "en": "Berry Punch",
+  "bio": "小马谷的陆马，英文名 Berry Punch；因为第一季某一幕偷喝潘趣酒而在同人中有了“爱喝酒”的设定，是常见背景小马。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E9%85%B8%E6%A2%85%E9%85%92",
+  "sourceKind": "wiki"
+ },
+ "酸甜": {
+  "en": "Sour Sweet",
+  "bio": "《小马国女孩：友谊大赛》中水晶预科学院 Shadowbolts 的学生，性格甜美又带点腹黑；是糖衣、柠趣等人的队友。",
+  "source": "MLP Wiki（Fandom）",
+  "url": "https://mlp.fandom.com/wiki/Sour_Sweet",
+  "sourceKind": "wiki"
+ },
+ "银溪": {
+  "en": "Silverstream",
+  "bio": "海马与幻形灵的混血少女，诺沃女王的外甥女、特拉玛尔的姐姐；活泼热情，在友谊学院与加鲁斯相恋。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E9%93%B6%E6%BA%AA",
+  "sourceKind": "wiki"
+ },
+ "锈迹铁桶": {
+  "en": "背景角色",
+  "bio": "小马国动画第九季出现的背景角色；公开百科资料很少，同人作品中的形象多为作者补充。",
+  "source": "本站作品标签",
+  "url": "",
+  "sourceKind": "site"
+ },
+ "镇长": {
+  "en": "Mayor Mare",
+  "bio": "小马谷的镇长 Mayor Mare，负责镇上的行政事务；经验丰富、讲话冗长，是小马谷官方代表之一。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E9%95%87%E9%95%BF",
+  "sourceKind": "wiki"
+ },
+ "雏菊": {
+  "en": "Daisy",
+  "bio": "小马谷的陆马花商，鲜花三姐妹之一；经营花摊，和蔷薇、百合是形影不离的好友。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E9%9B%8F%E8%8F%8A",
+  "sourceKind": "wiki"
+ },
+ "雾轨": {
+  "en": "Vapor Trail",
+  "bio": "小马国动画第六季中闪电天马学院的学生，飞行成绩优秀；曾偷偷帮助朋友破空作弊，后来在云宝的帮助下面对真相。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E9%9B%BE%E8%BD%A8",
+  "sourceKind": "wiki"
+ },
+ "霍乐迪姑姑": {
+  "en": "Aunt Holiday",
+  "bio": "小蝶的长辈，风仙子一家的阿姨，温柔负责；与洛芙蹄阿姨一起照顾小蝶的弟弟妹妹。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E9%9C%8D%E4%B9%90%E8%BF%AA%E5%A7%91%E5%A7%91",
+  "sourceKind": "wiki"
+ },
+ "露比": {
+  "en": "Ruby（同人角色）",
+  "bio": "本站同人作品《勇士之战》中的角色，公开百科暂无对应词条；可视为故事里的原创／同人小马，具体设定以作品为准。",
+  "source": "本站作品标签",
+  "url": "",
+  "sourceKind": "site"
+ },
+ "风仙子": {
+  "en": "Breezies",
+  "bio": "小马国中的微型飞马族群，体型娇小、生活在花丛附近；需要依靠花蜜维生，曾因家园受威胁向暮光闪闪求助。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E9%A3%8E%E4%BB%99%E5%AD%90",
+  "sourceKind": "wiki"
+ },
+ "鸢尾花": {
+  "en": "Fleur-de-Lis",
+  "bio": "小马谷的上流社会独角兽，被称为 Fleur-de-Lis；容貌优雅、着装华丽，是小马国社交场合中的常客。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E9%B8%A2%E5%B0%BE%E8%8A%B1",
+  "sourceKind": "wiki"
+ },
+ "Filthy Rich": {
+  "en": "Filthy Rich",
+  "bio": "珠玉冠冠的父亲，小马谷的富商，经营“富家百货”；为人精明但并非坏人，是背景小马中少有的商人角色。",
+  "source": "MLP Wiki（Fandom）",
+  "url": "https://mlp.fandom.com/wiki/Filthy_Rich",
+  "sourceKind": "wiki"
+ },
+ "Spoiled Rich": {
+  "en": "Spoiled Rich",
+  "bio": "珠玉冠冠的母亲，出身贵族、为人尖刻势利，对小马谷的其他小马多有轻视；后来与女儿关系逐渐改善。",
+  "source": "MLP Wiki（Fandom）",
+  "url": "https://mlp.fandom.com/wiki/Spoiled_Rich",
+  "sourceKind": "wiki"
+ },
+ "Coloratura": {
+  "en": "Coloratura",
+  "bio": "流行歌手“彩音天籁”（Coloratura），小马谷出身，曾以艺名走红；在朋友影响下找回朴素真实的自己，后成为友谊大使。",
+  "source": "小马中文维基（灰机 wiki）",
+  "url": "https://mlp.huijiwiki.com/wiki/%E5%BD%A9%E9%9F%B3%E5%A4%A9%E7%B1%81",
+  "sourceKind": "wiki"
+ },
+ "Hitch Trailblazer": {
+  "en": "Hitch Trailblazer",
+  "bio": "第五代角色，滨海湾的警长，一只陆马；认真负责、有点拘谨，在《新世代》中与晴光等人一同踏上冒险。",
+  "source": "MLP Wiki（Fandom）",
+  "url": "https://mlp.fandom.com/wiki/Hitch_Trailblazer",
+  "sourceKind": "wiki"
+ }
+}
