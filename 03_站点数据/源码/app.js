@@ -12,7 +12,7 @@
   const TAGMAP = {};
   DATA.tags.forEach(function (t) { TAGMAP[t.name] = t; });
   const LOGO = DATA.logo;
-  const SUBMIT_ART = 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FUvJbASZAoh2OixNkcMcICTan6c';
+  const SUBMIT_ART = '02_图片/网站素材/submit_soda.png';
   const AVATARS = DATA.avatars || {};
   // 预加载 Logo、年龄确认插画与投稿页配图，保证切换页面 / 打开弹窗时立刻可见
   [LOGO, DATA.ageGate, SUBMIT_ART].forEach(function (src) {
@@ -251,6 +251,7 @@
 
   /* ---------- 远程正文：按分片 gzip 按需加载、解压与分章 ---------- */
   const shardCache = new Map();
+  const localTextCache = new Map();
 
   function stripLeadingMetaJS(raw) {
     const lines = String(raw || '').replace(/\r\n/g, '\n').split('\n');
@@ -440,13 +441,46 @@
     return p;
   }
 
+  /* 离线包：正文以 <script> 分片放在同源目录 04_正文分片 下（file:// 直接双击也能加载），非 http(s) 地址一律按本地分片读取 */
+  function isRemoteUrl(url) { return /^https?:\/\//i.test(String(url || '')); }
+  function loadLocalTextShard(url) {
+    if (localTextCache.has(url)) return localTextCache.get(url);
+    const p = new Promise(function (resolve, reject) {
+      const s = document.createElement('script');
+      s.src = url;
+      s.async = true;
+      s.onload = function () {
+        const all = window.__LOCAL_TEXT_SHARDS__ || {};
+        const map = all[url];
+        s.remove();
+        if (!map) { reject(new Error('正文分片格式错误')); return; }
+        resolve(map);
+      };
+      s.onerror = function () { s.remove(); reject(new Error('正文分片加载失败')); };
+      document.head.appendChild(s);
+    }).catch(function (err) {
+      localTextCache.delete(url);
+      throw err;
+    });
+    localTextCache.set(url, p);
+    return p;
+  }
   function loadBookBody(n) {
     if (!n.remote) return Promise.resolve(n);
     if (n._bodyLoaded) return Promise.resolve(n);
     if (n._bodyLoading) return n._bodyLoading;
-    n._bodyLoading = loadShard(n.dataUrl).then(function (map) {
-      const text = map.get(Number(n.id));
-      if (text == null) throw new Error('正文缺失');
+    const textPromise = isRemoteUrl(n.dataUrl)
+      ? loadShard(n.dataUrl).then(function (map) {
+          const text = map.get(Number(n.id));
+          if (text == null) throw new Error('正文缺失');
+          return text;
+        })
+      : loadLocalTextShard(n.dataUrl).then(function (map) {
+          const text = map[String(n.id)];
+          if (text == null) throw new Error('正文缺失');
+          return text;
+        });
+    n._bodyLoading = textPromise.then(function (text) {
       hydrateBookText(n, text);
       n._bodyLoaded = true;
       n._bodyLoading = null;
