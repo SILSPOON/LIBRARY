@@ -4,11 +4,80 @@
 (function () {
   'use strict';
 
-  const DATA = window.__SITE_DATA__;
-  const ALL_BOOKS = DATA.novels;
+  /* ---------- 数据层：目录索引随页面加载，简介/章节/正文地址按 50 部一块懒加载 ---------- */
+  const DATA = window.__CATALOG_DATA__ || window.__SITE_DATA__;
+  if (!DATA) throw new Error('站点目录数据未加载');
+  const COVER_BASE_MAIN = '02_%E5%9B%BE%E7%89%87/%E5%B0%81%E9%9D%A2/%E4%B8%BB%E7%AB%99/';
+  const COVER_BASE_PENDING = '02_%E5%9B%BE%E7%89%87/%E5%B0%81%E9%9D%A2/%E5%BE%85%E7%BF%BB%E8%AF%91/';
+  const DETAIL_CHUNKS = /*__DETAIL_CHUNKS__*/{};
+  const DETAIL_CHUNK_SIZE = 50;
+  function hydrateCatalogNovel(o) {
+    if (!o || o.id != null && Array.isArray(o.chapters) && o.cover) return o;
+    const cv = o.cv || '';
+    const cover = (cv.indexOf('pending-') === 0 ? COVER_BASE_PENDING : COVER_BASE_MAIN) + cv;
+    const n = {
+      id: o.i, code: o.c, title: o.t, en: o.e || '', rawTitle: o.r || o.t, author: o.a, status: o.s, length: o.l,
+      words: o.w || 0, imgsCount: o.m || 0, cover: cover, summary: o.sm || '', tags: o.tg || [],
+      hasZhuyu: !!o.hz, hasYinshao: !!o.hy,
+      chapters: new Array(o.cn || 0), chapterCount: o.cn || 0,
+      totalChars: o.tc || 0, totalWeight: 0, remote: false, dataUrl: '',
+      _detailLoaded: false, _summaryCut: !!o.sc
+    };
+    if (o.pd) n.pending = true;
+    return n;
+  }
+  const ALL_BOOKS = (DATA.novels || []).map(hydrateCatalogNovel);
   const NOVELS = ALL_BOOKS.filter(function (n) { return !n.pending; });
   const PENDING = ALL_BOOKS.filter(function (n) { return !!n.pending; });
   const BOOK = new Map(ALL_BOOKS.map(function (n) { return [n.id, n]; }));
+  const detailChunkCache = new Map();
+  function detailChunkKey(id) {
+    return String(Math.floor((Number(id) - 1) / DETAIL_CHUNK_SIZE) + 1).padStart(3, '0');
+  }
+  function loadDetailChunk(key) {
+    if (detailChunkCache.has(key)) return detailChunkCache.get(key);
+    const src = DETAIL_CHUNKS[key];
+    const p = new Promise(function (resolve, reject) {
+      if (!src) { reject(new Error('详情分片不存在')); return; }
+      const s = document.createElement('script');
+      s.src = src;
+      s.async = true;
+      s.onload = function () {
+        s.remove();
+        resolve(window.__BOOK_DETAILS__ || {});
+      };
+      s.onerror = function () { s.remove(); reject(new Error('详情分片加载失败')); };
+      document.head.appendChild(s);
+    }).catch(function (err) { detailChunkCache.delete(key); throw err; });
+    detailChunkCache.set(key, p);
+    return p;
+  }
+  function ensureDetail(n) {
+    if (!n) return Promise.reject(new Error('作品不存在'));
+    if (n._detailLoaded) return Promise.resolve(n);
+    if (n._detailLoading) return n._detailLoading;
+    n._detailLoading = loadDetailChunk(detailChunkKey(n.id)).then(function (all) {
+      const d = all[String(n.id)] || all[n.id];
+      if (!d) throw new Error('详情数据缺失');
+      n.summary = d.s || '';
+      n.source = d.src || '';
+      n.dataUrl = d.du || '';
+      n.remote = !!d.rm;
+      n.totalWeight = d.tw || 0;
+      n.chapters = (d.c || []).map(function (a) {
+        return { label: a[0], title: a[1], rawTitle: a[2], chars: a[3], imgs: a[4], weight: a[5], preface: !!a[6] };
+      });
+      n.chapterCount = n.chapters.length;
+      n._detailLoaded = true;
+      n._detailLoading = null;
+      n._summaryCut = false;
+      return n;
+    }).catch(function (err) {
+      n._detailLoading = null;
+      throw err;
+    });
+    return n._detailLoading;
+  }
   const TAGMAP = {};
   DATA.tags.forEach(function (t) { TAGMAP[t.name] = t; });
   const LOGO = DATA.logo;
@@ -80,6 +149,7 @@
     chevronRight: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg>',
     shuffle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>',
     bookOpen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.2C9.8 4.7 6.8 4.3 3.5 4.5v14c3.3-.2 6.3.2 8.5 1.7 2.2-1.5 5.2-1.9 8.5-1.7v-14c-3.3-.2-6.3.2-8.5 1.7Z"/><path d="M12 6.2v14"/></svg>',
+    gamepad: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.2 7.5h9.6a4.2 4.2 0 0 1 4.1 3.4l1 4.5a2.6 2.6 0 0 1-4.6 2.3l-1.2-1.5H7.9l-1.2 1.5a2.6 2.6 0 0 1-4.6-2.3l1-4.5a4.2 4.2 0 0 1 4.1-3.4Z"/><path d="M8 10.2v3M6.5 11.7h3M15.4 11h.01M17.6 12.6h.01"/></svg>',
     bookmark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4.5h11v16L12 17l-5.5 3.5z"/></svg>',
     list: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg>',
     menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg>',
@@ -124,6 +194,7 @@
     const pm = Number(s.pageMargin);
     s.pageMargin = Number.isFinite(pm) ? clamp(Math.round(pm), MARGIN_MIN, MARGIN_MAX) : DEFAULT_SETTINGS.pageMargin;
     s.motion = s.motion !== false;
+    delete s.gravity;
     if (['side', 'top'].indexOf(s.pcNav) < 0) s.pcNav = DEFAULT_SETTINGS.pcNav;
     s.showSex = s.showSex === true;
     s.showGore = s.showGore === true;
@@ -676,7 +747,7 @@
         '<div class="list-title"><h2>' + esc(title) + '</h2><span id="listKicker"></span></div>' +
         '<div class="list-tools">' +
           '<label class="search-box"><span class="sr-only">搜索藏书</span>' + ICONS.search +
-            '<input id="listSearch" type="search" placeholder="搜索书名、作者或标签…" autocomplete="off" spellcheck="false">' +
+            '<input id="listSearch" type="search" placeholder="搜索书名、编号、作者或标签…" autocomplete="off" spellcheck="false">' +
             '<button class="search-clear" id="searchClear" type="button" aria-label="清空搜索" hidden>×</button>' +
           '</label>' +
           pendingToggle +
@@ -719,14 +790,28 @@
     if (!settings.showGore) arr = arr.filter(function (n) { return (n.tags || []).indexOf('gore') < 0; });
     const q = String(listState.query || '').trim().toLowerCase();
     if (q) {
+      const codeQ = q.replace(/^(?:no\.?|#|编号\s*[:：]?)\s*/i, '').replace(/^0+(?=\d)/, '');
+      const codeId = /^\d+$/.test(codeQ) ? parseInt(codeQ, 10) : -1;
       arr = arr.filter(function (n) {
-        const hay = [n.title, n.en, n.rawTitle, n.author, n.summary, n.tags.join(' ')].join(' ').toLowerCase();
+        if (codeId > 0 && n.id === codeId) return true;
+        const hay = [n.title, n.en, n.rawTitle, n.author, n.summary, n.tags.join(' '), 'no.' + n.code, 'no.' + n.id, '#' + n.code].join(' ').toLowerCase();
         return hay.indexOf(q) >= 0;
       });
     }
     if (listState.sort === 'long') arr.sort(function (a, b) { return (b.words || b.imgsCount * 800) - (a.words || a.imgsCount * 800); });
     else if (listState.sort === 'short') arr.sort(function (a, b) { return (a.words || a.imgsCount * 800) - (b.words || b.imgsCount * 800); });
     else if (listState.sort === 'title') arr.sort(function (a, b) { return a.title.localeCompare(b.title, 'zh-Hans-CN'); });
+    // 搜索编号（如 630、NO.630、#630、0630）：对应作品自动置顶，排序方式不影响这一条
+    const codeQ = q.replace(/^(?:no\.?|#|编号\s*[:：]?)\s*/i, '').replace(/^0+(?=\d)/, '');
+    if (/^\d+$/.test(codeQ)) {
+      const codeId = parseInt(codeQ, 10);
+      for (let ci = 0; ci < arr.length; ci++) {
+        if (arr[ci].id === codeId) {
+          if (ci > 0) arr.unshift(arr.splice(ci, 1)[0]);
+          break;
+        }
+      }
+    }
     return arr;
   }
 
@@ -972,7 +1057,7 @@
         '<div class="rec-copy">' +
           '<div class="rec-topline"><span class="rec-kicker">EDITOR\'S PICK</span><span class="rec-meta">' + esc(n.author) + ' · ' + esc(n.length) + ' · ' + n.chapters.length + ' 章</span></div>' +
           '<h2 class="rec-title"><a href="#/book/' + n.id + '">' + esc(n.rawTitle) + '</a></h2>' +
-          '<p class="rec-summary">' + summary + '</p>' +
+          '<p class="rec-summary" data-rec-summary="' + n.id + '">' + summary + '</p>' +
           '<div class="rec-tags">' + tags + '</div>' +
           '<div class="rec-actions">' +
             '<a class="btn btn--primary" href="#/read/' + n.id + '?ch=0">' + ICONS.bookOpen + '立即阅读</a>' +
@@ -1011,11 +1096,21 @@
     if (!total) return;
     let idx = 0;
     const pad = function (n) { return (n < 9 ? '0' : '') + (n + 1); };
+    function loadRecSummary(i) {
+      const book = recPicks[i];
+      if (!book || !book._summaryCut || book._detailLoaded) return;
+      ensureDetail(book).then(function () {
+        if (!document.body.contains(root)) return;
+        const el = root.querySelector('.rec-slide[data-rec="' + i + '"] .rec-summary');
+        if (el) el.textContent = (book.summary || '').replace(/\n+/g, ' ');
+      }).catch(function () { /* 保留索引里的短简介 */ });
+    }
     function show(next) {
       idx = (next + total) % total;
       slides.forEach(function (s, i) { s.classList.toggle('is-active', i === idx); s.setAttribute('aria-hidden', i === idx ? 'false' : 'true'); });
       thumbs.forEach(function (t, i) { t.classList.toggle('is-active', i === idx); t.setAttribute('aria-pressed', i === idx ? 'true' : 'false'); });
       if (count) count.textContent = pad(idx) + ' / ' + pad(total - 1);
+      loadRecSummary(idx);
     }
     function startAuto() {
       stopRecAuto();
@@ -1181,6 +1276,7 @@ const CHAR_ALIASES = {
           '<input id="charSearch" type="search" placeholder="搜索角色名字，例如 暮光闪闪 / 云宝…" autocomplete="off" spellcheck="false">' +
           '<button class="search-clear" id="charClear" type="button" aria-label="清空搜索" hidden>×</button>' +
         '</label>' +
+        '<button class="game-launch" type="button" id="openCharGame">' + ICONS.gamepad + '<span>小游戏 · 角色2048</span></button>' +
         '<span class="char-result" id="charResult">共 <b>' + total + '</b> 个角色</span>' +
       '</div>' +
       '<div class="char-grid" id="charGrid">' + CHARACTER_TAGS.map(charCardHTML).join('') + '</div>' +
@@ -1220,7 +1316,288 @@ const CHAR_ALIASES = {
     if (clear) clear.addEventListener('click', function () { input.value = ''; apply(); input.focus(); });
     const reset = $('#charReset');
     if (reset) reset.addEventListener('click', function () { input.value = ''; apply(); input.focus(); });
+    const gameBtn = $('#openCharGame');
+    if (gameBtn) gameBtn.addEventListener('click', openCharGame);
     apply();
+  }
+
+  /* ---------- 角色小游戏：前 14 位角色头像的 2048 ---------- */
+  const GAME_LS = 'silver_spoon_game2048_v1';
+  const GAME_PALETTE = ['#f3e3a6', '#ffd6bd', '#f4def5', '#dbe7f2', '#f6d3e6', '#ffe7ae', '#d5e8fb', '#ffd6cd', '#ffdfe9', '#dff2d6', '#f0e0c4', '#e6d9ff', '#f8ddcb', '#d6f1ee'];
+  let gameState = null;
+  let gameUi = null;
+  let gameKeyHandler = null;
+  let gameMoveLock = false;
+  let gameAnimTimer = null;
+
+  function gameCharacters() {
+    return CHARACTER_TAGS.filter(function (t) { return !!AVATARS[t.name]; }).slice(0, 14).map(function (t) {
+      return { name: t.name, url: AVATARS[t.name] };
+    });
+  }
+  function gameLevel(v) { return Math.max(0, Math.min(13, Math.round(Math.log(v) / Math.LN2) - 1)); }
+  function gameBoardValues() {
+    const arr = new Array(16).fill(0);
+    gameState.tiles.forEach(function (t) { arr[t.r * 4 + t.c] = t.v; });
+    return arr;
+  }
+  function gameSave() {
+    if (!gameState) return;
+    try { localStorage.setItem(GAME_LS, JSON.stringify({ grid: gameBoardValues(), score: gameState.score, best: gameState.best, won: gameState.won })); } catch (e) { /* ignore */ }
+  }
+  function gameSpawn() {
+    const occ = {};
+    gameState.tiles.forEach(function (t) { occ[t.r + ',' + t.c] = true; });
+    const empty = [];
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) if (!occ[r + ',' + c]) empty.push([r, c]);
+    if (!empty.length) return null;
+    const pos = empty[Math.floor(Math.random() * empty.length)];
+    const tile = { id: gameState.nextId++, v: Math.random() < 0.9 ? 2 : 4, r: pos[0], c: pos[1], fresh: true };
+    gameState.tiles.push(tile);
+    return tile;
+  }
+  function gameLoad() {
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem(GAME_LS) || 'null'); } catch (e) { saved = null; }
+    let tiles = [], score = 0, best = 0, won = false, nextId = 1;
+    const ok = saved && Array.isArray(saved.grid) && saved.grid.length === 16 && saved.grid.every(function (v) { return v === 0 || (typeof v === 'number' && isFinite(v) && v >= 2 && Math.pow(2, Math.round(Math.log(v) / Math.LN2)) === v); });
+    if (ok) {
+      saved.grid.forEach(function (v, i) {
+        if (v > 0) tiles.push({ id: nextId++, v: v, r: Math.floor(i / 4), c: i % 4 });
+      });
+      score = Math.max(0, parseInt(saved.score, 10) || 0);
+      best = Math.max(score, parseInt(saved.best, 10) || 0);
+      won = !!saved.won;
+    }
+    gameState = { tiles: tiles, score: score, best: best, won: won, nextId: nextId, over: false };
+    if (!gameState.tiles.length) { gameSpawn(); gameSpawn(); }
+    gameState.over = gameIsOver();
+  }
+  function gameIsOver() {
+    if (!gameState) return true;
+    if (gameState.tiles.length < 16) return false;
+    const occ = {};
+    gameState.tiles.forEach(function (t) { occ[t.r + ',' + t.c] = t.v; });
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) {
+      if (c < 3 && occ[r + ',' + c] === occ[r + ',' + (c + 1)]) return false;
+      if (r < 3 && occ[r + ',' + c] === occ[(r + 1) + ',' + c]) return false;
+    }
+    return true;
+  }
+  function gameLines(dir) {
+    const lines = [];
+    for (let i = 0; i < 4; i++) {
+      const line = [];
+      for (let k = 0; k < 4; k++) {
+        if (dir === 'left') line.push([i, k]);
+        else if (dir === 'right') line.push([i, 3 - k]);
+        else if (dir === 'up') line.push([k, i]);
+        else line.push([3 - k, i]);
+      }
+      lines.push(line);
+    }
+    return lines;
+  }
+  function gameTileHTML(tile) {
+    const chars = gameUi.chars;
+    const lv = gameLevel(tile.v);
+    const ch = chars[Math.min(chars.length - 1, lv)] || { name: '角色', url: '' };
+    return '<div class="g-tile__in" style="--tile-bg:' + GAME_PALETTE[Math.min(GAME_PALETTE.length - 1, lv)] + '">' +
+      (ch.url ? '<img class="g-tile__img" src="' + esc(ch.url) + '" alt="" draggable="false">' : '') +
+      '<span class="g-tile__meta"><span class="g-tile__name">' + esc(ch.name) + '</span><span class="g-tile__val">' + tile.v + '</span></span>' +
+    '</div>';
+  }
+  function gamePositionEl(el, tile) {
+    el.style.setProperty('--c', String(tile.c));
+    el.style.setProperty('--r', String(tile.r));
+    el.title = tile.v + ' · ' + gameUi.chars[Math.min(gameUi.chars.length - 1, gameLevel(tile.v))].name;
+    el.dataset.v = String(tile.v);
+  }
+  function gameCreateEl(tile, fresh) {
+    const el = document.createElement('div');
+    el.className = 'g-tile' + (fresh ? ' is-new' : '');
+    el.dataset.id = String(tile.id);
+    el.innerHTML = gameTileHTML(tile);
+    gamePositionEl(el, tile);
+    return el;
+  }
+  function gameRenderAll() {
+    if (!gameUi) return;
+    gameUi.tilesEl.innerHTML = '';
+    gameUi.els.clear();
+    gameState.tiles.forEach(function (tile) {
+      tile.fresh = false; tile.pop = false;
+      const el = gameCreateEl(tile, false);
+      gameUi.tilesEl.appendChild(el);
+      gameUi.els.set(tile.id, el);
+    });
+    gameUpdateUI();
+  }
+  function gameUpdateUI() {
+    if (!gameUi || !gameState) return;
+    gameUi.scoreEl.textContent = String(gameState.score);
+    gameUi.bestEl.textContent = String(gameState.best);
+    gameUi.msgEl.textContent = gameState.won ? '已凑出 2048！还可以继续挑战更高分。' : '';
+    gameUi.overEl.hidden = !gameState.over;
+    gameUi.boardEl.classList.toggle('is-over', !!gameState.over);
+    if (gameState.over) gameUi.overScoreEl.textContent = '本局得分 ' + gameState.score + ' · 最高 ' + gameState.best;
+  }
+  function gameMove(dir) {
+    if (!gameUi || !gameState || gameState.over || gameMoveLock) return;
+    const lines = gameLines(dir);
+    const occ = {};
+    gameState.tiles.forEach(function (t) { occ[t.r + ',' + t.c] = t; });
+    const byId = new Map(gameState.tiles.map(function (t) { return [t.id, t]; }));
+    let moved = false, gained = 0;
+    const mergedIds = {}, removed = [];
+    lines.forEach(function (line) {
+      let idx = 0, last = null;
+      line.forEach(function (pos) {
+        const tile = occ[pos[0] + ',' + pos[1]];
+        if (!tile) return;
+        if (last && last.v === tile.v && !mergedIds[last.id]) {
+          tile.r = last.r; tile.c = last.c;
+          last.v *= 2; gained += last.v; last.pop = true; mergedIds[last.id] = true;
+          removed.push(tile); moved = true; last = null;
+        } else {
+          const nr = line[idx][0], nc = line[idx][1];
+          if (tile.r !== nr || tile.c !== nc) { tile.r = nr; tile.c = nc; moved = true; }
+          last = tile; idx++;
+        }
+      });
+    });
+    if (!moved) return;
+    // 先更新所有已有棋子（含被合并掉的棋子，让它滑到目标格再消失）
+    gameUi.els.forEach(function (el, id) {
+      const t = byId.get(id);
+      if (!t) return;
+      gamePositionEl(el, t);
+      if (removed.indexOf(t) >= 0) { el.classList.add('is-merge-src'); return; }
+      if (t.pop) {
+        el.innerHTML = gameTileHTML(t);
+        el.classList.remove('is-pop'); void el.offsetWidth; el.classList.add('is-pop');
+        t.pop = false;
+        if (t.v === 2048 && !gameState.won) gameState.won = true;
+      }
+    });
+    gameState.tiles = gameState.tiles.filter(function (t) { return removed.indexOf(t) < 0; });
+    gameState.score += gained;
+    if (gameState.score > gameState.best) gameState.best = gameState.score;
+    const spawned = gameSpawn();
+    if (spawned) {
+      const el = gameCreateEl(spawned, true);
+      gameUi.tilesEl.appendChild(el);
+      gameUi.els.set(spawned.id, el);
+    }
+    gameState.over = gameIsOver();
+    gameSave();
+    gameUpdateUI();
+    gameMoveLock = true;
+    clearTimeout(gameAnimTimer);
+    gameAnimTimer = setTimeout(function () {
+      if (gameUi) {
+        removed.forEach(function (t) {
+          const el = gameUi.els.get(t.id);
+          if (el) el.remove();
+          gameUi.els.delete(t.id);
+        });
+      }
+      gameMoveLock = false;
+    }, 105);
+  }
+  function gameNew() {
+    const best = gameState ? gameState.best : 0;
+    gameState = { tiles: [], score: 0, best: best, won: false, nextId: 1, over: false };
+    gameSpawn(); gameSpawn();
+    gameSave();
+    if (gameUi) gameRenderAll();
+  }
+  function closeCharGame() {
+    if (gameSave) { try { gameSave(); } catch (e) { /* ignore */ } }
+    clearTimeout(gameAnimTimer);
+    gameMoveLock = false;
+    if (gameKeyHandler) { document.removeEventListener('keydown', gameKeyHandler); gameKeyHandler = null; }
+    const modal = document.getElementById('charGameModal');
+    if (modal) modal.remove();
+    document.body.classList.remove('game-open');
+    gameUi = null;
+  }
+  function openCharGame() {
+    if (gameUi || document.getElementById('charGameModal')) return;
+    gameLoad();
+    const chars = gameCharacters();
+    if (!chars.length) { toast('暂时没有可用的角色头像'); return; }
+    const cells = [];
+    for (let i = 0; i < 16; i++) cells.push('<i></i>');
+    const wrap = document.createElement('div');
+    wrap.className = 'game-modal';
+    wrap.id = 'charGameModal';
+    wrap.setAttribute('role', 'dialog');
+    wrap.setAttribute('aria-modal', 'true');
+    wrap.setAttribute('aria-labelledby', 'charGameTitle');
+    wrap.innerHTML =
+      '<div class="game-scrim" data-game-close></div>' +
+      '<div class="game-box">' +
+        '<div class="game-head">' +
+          '<div><span class="game-kicker">MINI GAME · 角色小游戏</span><h2 id="charGameTitle">角色 2048</h2></div>' +
+          '<button class="game-close" type="button" data-game-close aria-label="关闭小游戏">' + ICONS.x + '</button>' +
+        '</div>' +
+        '<p class="game-tip">滑动屏幕，或按方向键 / WASD，把相同的小马两两合体，凑出 2048！</p>' +
+        '<div class="game-bar">' +
+          '<div class="game-score"><span>得分</span><b id="gameScore">0</b></div>' +
+          '<div class="game-score game-score--best"><span>最高</span><b id="gameBest">0</b></div>' +
+          '<button class="btn btn--primary btn--small game-new" type="button" id="gameNew">新游戏</button>' +
+        '</div>' +
+        '<div class="game-msg" id="gameMsg" role="status" aria-live="polite"></div>' +
+        '<div class="game-board" id="gameBoard" tabindex="0" aria-label="角色 2048 棋盘，使用方向键或滑动操作">' +
+          '<div class="game-cells" aria-hidden="true">' + cells.join('') + '</div>' +
+          '<div class="game-tiles" id="gameTiles"></div>' +
+          '<div class="game-over" id="gameOver" hidden><b>游戏结束</b><span id="gameOverScore"></span><button class="btn btn--primary btn--small" type="button" id="gameRetry">再来一局</button></div>' +
+        '</div>' +
+        '<div class="game-foot"><span>头像来自角色图鉴前 ' + chars.length + ' 位角色</span><span>进度自动保存在本机</span></div>' +
+      '</div>';
+    document.body.appendChild(wrap);
+    document.body.classList.add('game-open');
+    gameUi = {
+      wrap: wrap, boardEl: $('#gameBoard', wrap), tilesEl: $('#gameTiles', wrap),
+      scoreEl: $('#gameScore', wrap), bestEl: $('#gameBest', wrap), msgEl: $('#gameMsg', wrap),
+      overEl: $('#gameOver', wrap), overScoreEl: $('#gameOverScore', wrap), chars: chars, els: new Map()
+    };
+    gameRenderAll();
+    wrap.addEventListener('click', function (e) {
+      if (e.target.closest('[data-game-close]')) { closeCharGame(); return; }
+      if (e.target.closest('#gameNew') || e.target.closest('#gameRetry')) { gameNew(); }
+    });
+    gameKeyHandler = function (e) {
+      if (!gameUi) return;
+      const k = e.key;
+      let dir = null;
+      if (k === 'ArrowLeft' || k === 'a' || k === 'A') dir = 'left';
+      else if (k === 'ArrowRight' || k === 'd' || k === 'D') dir = 'right';
+      else if (k === 'ArrowUp' || k === 'w' || k === 'W') dir = 'up';
+      else if (k === 'ArrowDown' || k === 's' || k === 'S') dir = 'down';
+      else if (k === 'Escape') { e.preventDefault(); closeCharGame(); return; }
+      if (dir) { e.preventDefault(); gameMove(dir); }
+    };
+    document.addEventListener('keydown', gameKeyHandler);
+    let ptr = null;
+    const board = gameUi.boardEl;
+    board.addEventListener('pointerdown', function (e) {
+      if (e.target.closest('button')) return;
+      ptr = { x: e.clientX, y: e.clientY, id: e.pointerId };
+      try { board.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+    });
+    const endPointer = function (e) {
+      if (!ptr || e.pointerId !== ptr.id) return;
+      const dx = e.clientX - ptr.x, dy = e.clientY - ptr.y;
+      ptr = null;
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 22) return;
+      if (Math.abs(dx) > Math.abs(dy)) gameMove(dx > 0 ? 'right' : 'left');
+      else gameMove(dy > 0 ? 'down' : 'up');
+    };
+    board.addEventListener('pointerup', endPointer);
+    board.addEventListener('pointercancel', function () { ptr = null; });
+    try { board.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
   }
 
   /* ---------- tag pages ---------- */
@@ -1419,6 +1796,20 @@ const CHAR_ALIASES = {
     });
   }
 
+  function renderDetailLoading(n, msg, canRetry) {
+    const content = '<nav class="crumbs" aria-label="面包屑"><a href="#/">' + ICONS.arrowLeft + '银勺藏书阁</a><i>/</i><span>' + esc(n.title) + '</span></nav>' +
+      '<div class="empty detail-loading" role="status" aria-live="polite">' +
+        '<span class="empty__ico">' + ICONS.bookOpen + '</span>' +
+        '<h3>' + (msg ? '《' + esc(n.title) + '》暂时打不开' : '正在翻开《' + esc(n.title) + '》…') + '</h3>' +
+        '<p>' + esc(msg || '正在取出简介与章节目录，马上就好。') + '</p>' +
+        (canRetry ? '<button class="btn btn--primary" type="button" id="detailRetry">重新加载' + ICONS.arrowRight + '</button>' : '') +
+      '</div>';
+    app.innerHTML = shellHTML('yinshao', '<div class="page page--detail">' + content + '</div>');
+    document.title = n.title + ' · 银勺小说站';
+    const retry = $('#detailRetry');
+    if (retry) retry.addEventListener('click', function () { n._detailLoaded = false; renderRoute(); });
+  }
+
   function renderDetail(id) {
     const n = BOOK.get(id);
     if (!n) {
@@ -1492,7 +1883,9 @@ const CHAR_ALIASES = {
     const last = lastReadInfo();
     let lastHTML;
     if (last) {
-      lastHTML = '<div class="last-read"><div><span>最近读到</span><strong>《' + esc(last.book.title) + '》 · ' + (last.book.chapters[last.prog.ch].preface ? '前言' : '第 ' + last.book.chapters[last.prog.ch].label + ' 章') + '</strong></div><a href="' + resumeHrefFor(last.book, last.prog) + '">继续' + ICONS.arrowRight + '</a></div>';
+      const lastCh = last.book.chapters[last.prog.ch];
+      const lastChLabel = lastCh ? (lastCh.preface ? '前言' : '第 ' + lastCh.label + ' 章') : ('第 ' + (last.prog.ch + 1) + ' 章');
+      lastHTML = '<div class="last-read"><div><span>最近读到</span><strong>《' + esc(last.book.title) + '》 · ' + lastChLabel + '</strong></div><a href="' + resumeHrefFor(last.book, last.prog) + '">继续' + ICONS.arrowRight + '</a></div>';
     } else {
       lastHTML = '<div class="last-read"><div><span>最近读到</span><strong>还没有阅读记录，去挑一本书吧</strong></div><a href="#/">去书库' + ICONS.arrowRight + '</a></div>';
     }
@@ -1542,6 +1935,7 @@ const CHAR_ALIASES = {
             '<button class="paper-swatch" type="button" data-paper-opt="mist"><i></i><span>雾蓝</span></button>' +
           '</div>' +
           '<div class="toggle-row"><div><b>封面悬浮放大</b><small>鼠标移到小说封面上时，封面图会轻轻放大一点。</small></div><button class="switch" type="button" id="motionSwitch" role="switch" aria-checked="true" aria-label="封面悬浮放大"><i></i></button></div>' +
+          '<a class="toggle-row jump-entry" id="openJumpGame" href="#/jump"><div><b>跳跃小游戏</b></div><span class="jump-entry__go">开始游戏' + ICONS.arrowRight + '</span></a>' +
         '</section>' +
         '<section class="setting-card" aria-labelledby="setTypeTitle">' +
           '<div class="setting-head"><span class="setting-no">02</span><div><h2 id="setTypeTitle">字号、页边距与行距</h2><p>找到眼睛最舒服的节奏，长文也不容易累；页边距可以一路调到零。</p></div></div>' +
@@ -2712,6 +3106,21 @@ const CHAR_ALIASES = {
 
   function openReaderRoute(n, initCh, initP) {
     const seq = ++readerLoadSeq;
+    if (!n._detailLoaded) {
+      renderReaderLoading(n);
+      ensureDetail(n).then(function () {
+        if (seq !== readerLoadSeq) return;
+        const cur = parseRoute();
+        if (!(cur.segs[0] === 'read' && Number(cur.segs[1]) === n.id)) return;
+        openReaderRoute(n, initCh, initP);
+      }).catch(function () {
+        if (seq !== readerLoadSeq) return;
+        renderReaderLoading(n, '书页没能取出来');
+        const retry = $('#readerRetry');
+        if (retry) retry.addEventListener('click', function () { openReaderRoute(n, initCh, initP); });
+      });
+      return;
+    }
     initCh = clamp(initCh, 0, n.chapters.length - 1);
     if (!n.remote || n._bodyLoaded) {
       mountReader(n, initCh, initP);
@@ -2729,6 +3138,447 @@ const CHAR_ALIASES = {
       const retry = $('#readerRetry');
       if (retry) retry.addEventListener('click', function () { openReaderRoute(n, initCh, initP); });
     });
+  }
+
+  /* ---------- 跳跃小游戏（平面卷轴） ---------- */
+  const JUMP_BEST_LS = 'silver_spoon_jump_best_v1';
+  const JUMP_BPM = 70;
+  const JUMP_BEAT = 60 / JUMP_BPM; // 70 BPM = 0.857143 秒一拍
+  const JUMP_HEIGHT = 240; // 脚底离地最大高度（像素）
+  const JUMP_GRAVITY = 2600;
+  const JUMP_VELOCITY = Math.sqrt(2 * JUMP_GRAVITY * JUMP_HEIGHT);
+  const JUMP_MAX_OBSTACLE = Math.floor(JUMP_HEIGHT * 0.55); // 最高障碍 132px，严格低于跳跃高度
+  let jumpGame = null;
+
+  function jumpCharacters() {
+    return CHARACTER_TAGS.filter(function (t) { return !!AVATARS[t.name]; }).slice(0, 10).map(function (t) {
+      return { name: t.name, url: AVATARS[t.name] };
+    });
+  }
+
+  // 随机背景与障碍统一做内容安全过滤：排除 sex / gore / 成人评级及中文对应标签、标题与简介
+  function jumpSafeBook(n) {
+    if (!n) return false;
+    const tags = (n.tags || n.tg || []).join(' ');
+    if (/sex|gore|nsfw|mature|restricted|explicit|porn|erotic|血腥|色情|性暗示|性爱|性虐|成人|r18/i.test(tags)) return false;
+    const text = [n.title || n.t || '', n.en || n.e || '', n.rawTitle || n.r || '', n.summary || n.sm || ''].join(' ');
+    return !/sex|gore|nsfw|porn|erotic|血腥|色情|性爱|性交|性教育|性暗示|性虐|强奸|猥亵|r18/i.test(text);
+  }
+  let jumpObstaclePoolCache = null;
+  function jumpObstaclePool() {
+    if (jumpObstaclePoolCache) return jumpObstaclePoolCache;
+    const base = NOVELS.length ? NOVELS : ALL_BOOKS;
+    const safe = base.filter(function (n) { return jumpSafeBook(n) && !!n.cover && n.cover.indexOf('placeholder.webp') === -1; });
+    jumpObstaclePoolCache = safe.length ? safe : base;
+    return jumpObstaclePoolCache;
+  }
+  function jumpRandomBook(excludeId) {
+    const pool = jumpObstaclePool();
+    let n = pool[Math.floor(Math.random() * pool.length)];
+    for (let i = 0; i < 6 && excludeId && n.id === excludeId && pool.length > 1; i++) n = pool[Math.floor(Math.random() * pool.length)];
+    return n;
+  }
+
+  function stopJumpGame() {
+    if (jumpGame) {
+      if (jumpGame.raf) cancelAnimationFrame(jumpGame.raf);
+      if (jumpGame.audio) { try { jumpGame.audio.pause(); jumpGame.audio.currentTime = 0; } catch (e) { /* ignore */ } }
+      if (jumpGame.cleanup) { try { jumpGame.cleanup(); } catch (e) { /* ignore */ } }
+      jumpGame = null;
+    }
+    try { delete window.__JUMP_DEBUG__; } catch (e) { /* ignore */ }
+    document.body.classList.remove('jump-open');
+  }
+
+  function jumpBackgroundData() {
+    // 每次生成背景时都从全站作品（主站 + 待翻译）重新洗牌，随机挑选不重复的一批小说
+    const source = (ALL_BOOKS.length ? ALL_BOOKS : NOVELS).filter(function (n) {
+      return !!n.cover && n.cover.indexOf('placeholder.webp') === -1 && jumpSafeBook(n);
+    });
+    const pool = source.slice();
+    for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
+    const smallScreen = window.innerWidth < 640;
+    const count = Math.min(smallScreen ? 12 : 18, pool.length);
+    const picked = pool.slice(0, count);
+    const cards = picked.map(function (n) {
+      const delay = (-(Math.random() * JUMP_BEAT)).toFixed(3);
+      const code = n.code || String(n.id);
+      return '<div class="jump-bg-card" style="--delay:' + delay + 's;">' +
+        '<em class="jump-bg-card__no">NO. ' + esc(code) + '</em>' +
+        '<div class="jump-bg-card__cover"><img src="' + n.cover + '" alt="" decoding="async" draggable="false"></div>' +
+        '<b>' + esc(n.title) + '</b><small>' + esc(n.author || '') + '</small></div>';
+    }).join('');
+    const setHTML = '<div class="jump-bg-set">' + cards + '</div>';
+    return {
+      count: count,
+      html: setHTML + setHTML + setHTML,
+      ids: picked.map(function (n) { return n.id; }),
+      codes: picked.map(function (n) { return n.code || String(n.id); }),
+      poolSize: source.length
+    };
+  }
+
+  function renderJumpGame() {
+    stopJumpGame();
+    const cast = jumpCharacters();
+    let bgData = jumpBackgroundData();
+    let bgCount = bgData.count;
+    const bgHTML = '<div class="jump-bg-row"><div class="jump-bg-track" id="jumpBgTrack">' + bgData.html + '</div></div>';
+    const best = Math.max(0, parseInt(readLS(JUMP_BEST_LS, 0), 10) || 0);
+    const page = document.createElement('div');
+    page.className = 'jump-page';
+    page.id = 'jumpPage';
+    page.style.setProperty('--beat', JUMP_BEAT.toFixed(6) + 's');
+    page.innerHTML =
+      '<div class="jump-bg" id="jumpBg" aria-hidden="true">' + bgHTML + '</div>' +
+      '<header class="jump-hud">' +
+        '<a class="jump-back" href="#/settings">' + ICONS.arrowLeft + '返回设置</a>' +
+        '<div class="jump-title"><b>跳跃小游戏</b><span>ENV - DARKAS · 70 BPM</span></div>' +
+        '<div class="jump-score"><span class="jump-pill">跳过<b id="jumpScore">0</b></span><span class="jump-pill">最佳<b id="jumpBest">' + best + '</b></span></div>' +
+      '</header>' +
+      '<div class="jump-stage" id="jumpStage" aria-label="跳跃小游戏舞台">' +
+        '<div class="jump-ground" id="jumpGround"></div>' +
+        '<div class="jump-obstacles" id="jumpObstacles"></div>' +
+        '<div class="jump-player" id="jumpPlayer"><img id="jumpPlayerImg" src="" alt="" draggable="false"></div>' +
+      '</div>' +
+      '<div class="jump-overlay" id="jumpOverlay" role="dialog" aria-modal="true" aria-labelledby="jumpOverlayTitle">' +
+        '<div class="jump-panel">' +
+          '<div class="jump-panel__kicker" id="jumpOverlayKicker">SIDE-SCROLL JUMP · 70 BPM</div>' +
+          '<h2 id="jumpOverlayTitle">跳跃小游戏</h2>' +
+          '<div class="jump-panel__char"><img id="jumpOverlayCharImg" src="" alt="" draggable="false"><div>本轮角色<b id="jumpOverlayCharName"></b></div></div>' +
+          '<p id="jumpOverlayText">按 空格 / ↑ 或点击屏幕起跳，越过随机小说封面障碍。</p>' +
+          '<button class="btn btn--primary" type="button" id="jumpStartBtn">开始游戏' + ICONS.arrowRight + '</button>' +
+          '<div class="jump-panel__music">♪ EnV - Darkas</div>' +
+        '</div>' +
+      '</div>' +
+      '<audio id="jumpMusic" src="06_%E9%9F%B3%E9%A2%91/Env%20-%20Darkas.mp3" loop preload="auto"></audio>';
+    app.innerHTML = '';
+    app.appendChild(page);
+    document.title = '跳跃小游戏 · 银勺小说站';
+    document.body.classList.add('jump-open');
+
+    const overlay = $('#jumpOverlay'), stage = $('#jumpStage'), playerEl = $('#jumpPlayer'), playerImg = $('#jumpPlayerImg');
+    const obstaclesEl = $('#jumpObstacles'), groundEl = $('#jumpGround'), scoreEl = $('#jumpScore'), bestEl = $('#jumpBest');
+    const audio = $('#jumpMusic'), overlayImg = $('#jumpOverlayCharImg'), overlayName = $('#jumpOverlayCharName');
+    const overlayTitle = $('#jumpOverlayTitle'), overlayText = $('#jumpOverlayText'), overlayKicker = $('#jumpOverlayKicker'), startBtn = $('#jumpStartBtn');
+    const bgTrack = $('#jumpBgTrack');
+    let bgSet = bgTrack.querySelector('.jump-bg-set');
+    let bgRebuilds = 0;
+    audio.loop = true;
+    audio.volume = 0.85;
+    const state = {
+      phase: 'ready', running: false, score: 0, best: best, speed: 320, elapsed: 0,
+      playerX: 90, jumpY: 0, vy: 0, onGround: true,
+      obstacles: [], spawnIn: 1.15, lastBookId: 0, runSeq: 0, spawnPending: false,
+      stageW: window.innerWidth, stageH: window.innerHeight, groundH: 86, distance: 0, lastTs: 0, char: null,
+      bgOffset: 0, bgSpeed: 56, bgSetW: 0
+    };
+    function playMusic() {
+      try {
+        if (audio.paused) { const p = audio.play(); if (p && p.catch) p.catch(function () { /* 等用户手势再播放 */ }); }
+      } catch (e) { /* ignore */ }
+    }
+    function setCharacter(ch) {
+      state.char = ch;
+      playerImg.src = ch.url; playerImg.alt = ch.name;
+      overlayImg.src = ch.url; overlayImg.alt = ch.name + ' 头像';
+      overlayName.textContent = ch.name;
+    }
+    function pickCharacter() {
+      const ch = cast[Math.floor(Math.random() * cast.length)];
+      setCharacter(ch);
+      return ch;
+    }
+    function measureBackground() {
+      state.bgSetW = bgSet ? bgSet.getBoundingClientRect().width : 0;
+    }
+    function rebuildBackground() {
+      bgData = jumpBackgroundData();
+      bgTrack.innerHTML = bgData.html;
+      bgSet = bgTrack.querySelector('.jump-bg-set');
+      bgCount = bgData.count;
+      bgRebuilds++;
+      state.bgOffset = 0;
+      measureBackground();
+      updateBackground(0);
+      if (window.__JUMP_DEBUG__) {
+        window.__JUMP_DEBUG__.bgCount = bgData.count;
+        window.__JUMP_DEBUG__.bgNovelIds = bgData.ids.slice();
+        window.__JUMP_DEBUG__.bgCodes = bgData.codes.slice();
+        window.__JUMP_DEBUG__.bgRebuilds = bgRebuilds;
+      }
+    }
+    function updateBackground(dt) {
+      // 背景与障碍同为卷轴移动，但速度只有障碍的约 27%，形成慢速视差；非游戏中也缓慢横移
+      const target = state.running ? Math.max(64, state.speed * 0.27) : 56;
+      state.bgSpeed = target;
+      if (state.bgSetW > 0) {
+        state.bgOffset = (state.bgOffset + target * dt) % state.bgSetW;
+        if (state.bgOffset < 0) state.bgOffset += state.bgSetW;
+      }
+      bgTrack.style.transform = 'translate3d(' + (-state.bgOffset).toFixed(1) + 'px,0,0)';
+    }
+    function measureStage() {
+      state.stageW = stage.clientWidth || window.innerWidth;
+      state.stageH = stage.clientHeight || window.innerHeight;
+      state.groundH = groundEl.offsetHeight || 86;
+      state.playerX = clamp(Math.round(state.stageW * 0.14), 58, 170);
+      measureBackground();
+      renderPlayer();
+    }
+    function renderPlayer() {
+      const half = (playerEl.offsetWidth || 74) / 2;
+      playerEl.style.transform = 'translate3d(' + (state.playerX - half).toFixed(1) + 'px,' + (-state.jumpY).toFixed(1) + 'px,0)';
+    }
+    function showReadyOverlay() {
+      overlay.hidden = false;
+      overlayKicker.textContent = 'SIDE-SCROLL JUMP · 70 BPM';
+      overlayTitle.textContent = '跳跃小游戏';
+      overlayText.textContent = '按 空格 / ↑ 或点击屏幕起跳，越过随机小说封面障碍。';
+      startBtn.innerHTML = '开始游戏' + ICONS.arrowRight;
+    }
+    function showOverOverlay() {
+      overlay.hidden = false;
+      overlayKicker.textContent = 'GAME OVER · 70 BPM';
+      overlayTitle.textContent = '撞到书啦';
+      overlayText.textContent = '这一轮跳过了 ' + state.score + ' 本小说封面。' +
+        (state.score >= state.best && state.score > 0 ? '刷新最佳纪录！' : '最佳纪录：' + state.best + ' 本');
+      startBtn.innerHTML = '再来一次' + ICONS.arrowRight;
+    }
+    function clearObstacles() {
+      obstaclesEl.innerHTML = '';
+      state.obstacles = [];
+    }
+    function startRun(isRetry) {
+      if (isRetry) {
+        pickCharacter();
+        rebuildBackground();
+      }
+      clearObstacles();
+      state.runSeq++;
+      state.spawnPending = false;
+      state.phase = 'running';
+      state.running = true;
+      state.score = 0;
+      state.speed = 320;
+      state.elapsed = 0;
+      state.jumpY = 0;
+      state.vy = 0;
+      state.onGround = true;
+      state.spawnIn = 1.12;
+      state.lastBookId = 0;
+      state.distance = 0;
+      state.lastTs = performance.now();
+      scoreEl.textContent = '0';
+      overlay.hidden = true;
+      playerEl.classList.remove('is-air');
+      measureStage();
+      playMusic();
+      if (window.__JUMP_DEBUG__) window.__JUMP_DEBUG__.runs = (window.__JUMP_DEBUG__.runs || 0) + 1;
+    }
+    function endRun() {
+      state.running = false;
+      state.phase = 'over';
+      state.vy = 0;
+      state.jumpY = 0;
+      state.onGround = true;
+      playerEl.classList.remove('is-air');
+      renderPlayer();
+      if (state.score > state.best) {
+        state.best = state.score;
+        writeLS(JUMP_BEST_LS, state.best);
+        bestEl.textContent = String(state.best);
+      }
+      showOverOverlay();
+      if (window.__JUMP_DEBUG__) window.__JUMP_DEBUG__.gamesOver = (window.__JUMP_DEBUG__.gamesOver || 0) + 1;
+    }
+    function doJump() {
+      if (state.phase === 'ready') { startRun(false); return; }
+      if (state.phase === 'over') { startRun(true); return; }
+      if (!state.running || !state.onGround) return;
+      state.vy = JUMP_VELOCITY;
+      state.onGround = false;
+      playerEl.classList.add('is-air');
+      playMusic();
+    }
+    // 按封面头图本身宽高比生成障碍（竖图成竖块、横图成横块），同时保证最高/最宽组合仍可跳过
+    function jumpObstacleSize(aspect) {
+      const ar = clamp(aspect || 0.78, 0.55, 3.2);
+      function maxWFor(height) {
+        const tAbove = 2 * Math.sqrt(Math.max(0.002, 2 * (JUMP_HEIGHT - height) / JUMP_GRAVITY));
+        return Math.max(46, 320 * Math.max(0.08, tAbove - 0.11) - 38);
+      }
+      let h = Math.round(48 + Math.random() * (JUMP_MAX_OBSTACLE - 48));
+      let w = h * ar;
+      const cap1 = maxWFor(h);
+      if (w > cap1) { w = cap1; h = Math.round(w / ar); }
+      if (h < 38) { h = 38; w = h * ar; }
+      if (h > JUMP_MAX_OBSTACLE) { h = JUMP_MAX_OBSTACLE; w = h * ar; }
+      if (w > 176) { w = 176; h = Math.round(w / ar); }
+      const cap2 = maxWFor(clamp(h, 38, JUMP_MAX_OBSTACLE));
+      if (w > cap2) { w = cap2; h = Math.round(w / ar); }
+      h = clamp(Math.round(h), 36, JUMP_MAX_OBSTACLE);
+      w = Math.max(24, Math.round(w));
+      return { w: w, h: h, ar: ar };
+    }
+    function addObstacle(book, size, natW, natH) {
+      const el = document.createElement('div');
+      el.className = 'jump-obstacle';
+      el.style.width = size.w + 'px';
+      el.style.height = size.h + 'px';
+      const img = document.createElement('img');
+      img.src = book.cover;
+      img.alt = '';
+      img.draggable = false;
+      el.appendChild(img);
+      const ob = {
+        el: el, x: state.stageW + 30, w: size.w, h: size.h, ar: size.ar, natW: natW, natH: natH,
+        passed: false, bookId: book.id, bookCode: book.code || String(book.id), bookTitle: book.title
+      };
+      el.style.transform = 'translate3d(' + ob.x.toFixed(1) + 'px,0,0)';
+      obstaclesEl.appendChild(el);
+      state.obstacles.push(ob);
+      if (window.__JUMP_DEBUG__) {
+        window.__JUMP_DEBUG__.obstaclesSpawned = (window.__JUMP_DEBUG__.obstaclesSpawned || 0) + 1;
+        window.__JUMP_DEBUG__.maxObstacleHeight = Math.max(window.__JUMP_DEBUG__.maxObstacleHeight || 0, size.h);
+        if (!window.__JUMP_DEBUG__.obstacleLog) window.__JUMP_DEBUG__.obstacleLog = [];
+        window.__JUMP_DEBUG__.obstacleLog.push({ w: size.w, h: size.h, ar: size.ar, natW: natW, natH: natH, code: ob.bookCode, title: book.title });
+      }
+    }
+    function spawnObstacle() {
+      if (state.spawnPending) return;
+      const book = jumpRandomBook(state.lastBookId);
+      state.lastBookId = book.id;
+      const seq = state.runSeq;
+      let settled = false;
+      const probe = new Image();
+      const finish = function (natW, natH) {
+        if (settled) return;
+        settled = true;
+        if (seq !== state.runSeq || !state.running) return;
+        state.spawnPending = false;
+        const valid = natW > 0 && natH > 0;
+        const size = jumpObstacleSize(valid ? natW / natH : 0.78);
+        addObstacle(book, size, valid ? natW : 0, valid ? natH : 0);
+        state.spawnIn = 1.05 + Math.random() * 0.62;
+      };
+      probe.onload = function () { finish(probe.naturalWidth, probe.naturalHeight); };
+      probe.onerror = function () { finish(0, 0); };
+      probe.src = book.cover;
+      if (probe.complete && probe.naturalWidth > 0) finish(probe.naturalWidth, probe.naturalHeight);
+      if (!settled) {
+        state.spawnPending = true;
+        setTimeout(function () { finish(probe.naturalWidth, probe.naturalHeight); }, 1200);
+      }
+    }
+    function update(dt) {
+      if (!state.running) return;
+      const speed = state.speed;
+      state.elapsed += dt;
+      state.speed = Math.min(470, state.speed + dt * 5.2);
+      state.distance += speed * dt;
+      groundEl.style.backgroundPositionX = (-state.distance * 0.55).toFixed(1) + 'px';
+      if (!state.onGround) {
+        state.vy -= JUMP_GRAVITY * dt;
+        state.jumpY += state.vy * dt;
+        if (state.jumpY <= 0) {
+          state.jumpY = 0;
+          state.vy = 0;
+          state.onGround = true;
+          playerEl.classList.remove('is-air');
+        }
+      }
+      state.spawnIn -= dt;
+      if (state.spawnIn <= 0 && !state.spawnPending) {
+        spawnObstacle();
+        if (!state.spawnPending) state.spawnIn = 1.05 + Math.random() * 0.62;
+      }
+      const playerHalf = 17;
+      const playerLeft = state.playerX - playerHalf;
+      const playerRight = state.playerX + playerHalf;
+      for (let i = state.obstacles.length - 1; i >= 0; i--) {
+        const ob = state.obstacles[i];
+        ob.x -= speed * dt;
+        ob.el.style.transform = 'translate3d(' + ob.x.toFixed(1) + 'px,0,0)';
+        if (!ob.passed && ob.x + ob.w < state.playerX - 22) {
+          ob.passed = true;
+          state.score++;
+          scoreEl.textContent = String(state.score);
+        }
+        if (ob.x < playerRight && ob.x + ob.w > playerLeft && state.jumpY < ob.h - 2) {
+          endRun();
+          return;
+        }
+        if (ob.x + ob.w < -60) {
+          if (ob.el.parentNode) ob.el.parentNode.removeChild(ob.el);
+          state.obstacles.splice(i, 1);
+        }
+      }
+      renderPlayer();
+    }
+    function onKeyDown(e) {
+      if (e.repeat) return;
+      const k = e.key;
+      if (k === ' ' || k === 'Spacebar' || k === 'ArrowUp' || k === 'w' || k === 'W') {
+        e.preventDefault();
+        doJump();
+      } else if (k === 'Escape') {
+        e.preventDefault();
+        location.hash = '#/settings';
+      }
+    }
+    function onResize() {
+      measureStage();
+      state.obstacles.forEach(function (ob) { ob.el.style.transform = 'translate3d(' + ob.x.toFixed(1) + 'px,0,0)'; });
+    }
+    function onOverlayDown(e) {
+      if (e.button !== undefined && e.button !== 0) return;
+      e.preventDefault();
+      doJump();
+    }
+    function onStageDown(e) {
+      if (e.button !== undefined && e.button !== 0) return;
+      e.preventDefault();
+      doJump();
+    }
+    overlay.addEventListener('pointerdown', onOverlayDown);
+    stage.addEventListener('pointerdown', onStageDown);
+    startBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (state.phase === 'ready') startRun(false);
+      else if (state.phase === 'over') startRun(true);
+    });
+    document.addEventListener('keydown', onKeyDown);
+    window.addEventListener('resize', onResize);
+
+    pickCharacter();
+    measureStage();
+    showReadyOverlay();
+    window.__JUMP_DEBUG__ = {
+      bpm: JUMP_BPM, beat: JUMP_BEAT, jumpHeight: JUMP_HEIGHT, gravity: JUMP_GRAVITY, maxObstacleLimit: JUMP_MAX_OBSTACLE,
+      maxObstacleHeight: 0, obstaclesSpawned: 0, runs: 0, gamesOver: 0,
+      characters: cast.slice(), bgCount: bgCount, bgSets: 3, bgMode: 'row-parallax', bgRebuilds: 0,
+      bgPoolSize: bgData.poolSize, obstaclePoolSize: jumpObstaclePool().length,
+      state: state, obstacleLog: [],
+      audioSrc: audio.getAttribute('src'), bgNovelIds: bgData.ids.slice(), bgCodes: bgData.codes.slice()
+    };
+    playMusic();
+    let last = performance.now();
+    function frame(now) {
+      if (!jumpGame) return;
+      const dt = clamp((now - last) / 1000, 0.001, 0.034);
+      last = now;
+      updateBackground(dt);
+      update(dt);
+      jumpGame.raf = requestAnimationFrame(frame);
+    }
+    jumpGame = {
+      raf: requestAnimationFrame(frame), audio: audio,
+      cleanup: function () {
+        document.removeEventListener('keydown', onKeyDown);
+        window.removeEventListener('resize', onResize);
+      }
+    };
   }
 
   /* ---------- routing ---------- */
@@ -2769,6 +3619,7 @@ const CHAR_ALIASES = {
   function renderRoute() {
     const r = parseRoute();
     const first = r.segs[0] || '';
+    stopJumpGame();
     document.body.classList.remove('nav-open');
     if (first !== 'read') {
       closeAgeGate();
@@ -2790,6 +3641,18 @@ const CHAR_ALIASES = {
       if (!n) { renderNotFound('这本书不在书架上', '回到藏书阁，再看看别的封面吧。'); return; }
       const hidden = sensitiveHiddenTag(n);
       if (hidden) { renderSensitiveGate(n, hidden); return; }
+      if (!n._detailLoaded) {
+        const bookId = n.id;
+        renderDetailLoading(n);
+        ensureDetail(n).then(function () {
+          const cur = parseRoute();
+          if (cur.segs[0] === 'book' && Number(cur.segs[1]) === bookId) renderDetail(bookId);
+        }).catch(function () {
+          const cur = parseRoute();
+          if (cur.segs[0] === 'book' && Number(cur.segs[1]) === bookId) renderDetailLoading(n, '简介与章节目录加载失败，请检查网络后重试。', true);
+        });
+        return;
+      }
       renderDetail(n.id); return;
     }
     if (first === 'tag') {
@@ -2800,6 +3663,7 @@ const CHAR_ALIASES = {
     if (first === 'work' && r.segs.length === 1) { renderWork(); return; }
     if (first === 'submit' && r.segs.length === 1) { renderSubmit(); return; }
     if (first === 'settings' && r.segs.length === 1) { renderSettings(); return; }
+    if (first === 'jump' && r.segs.length === 1) { renderJumpGame(); return; }
     if (first === 'read' && r.segs[1]) {
       const n = BOOK.get(Number(r.segs[1]));
       if (!n) { renderNotFound('这本书不在书架上', '回到藏书阁，重新挑一本吧。'); return; }
