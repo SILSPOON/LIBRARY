@@ -2155,7 +2155,7 @@ const CHAR_ALIASES = {
   }
 
   function renderSubmit() {
-    const email = 'zxcdl514@gmail.com';
+    const email = 'SILSPOONLAB@GMAIL.COM';
     const mailHref = 'mailto:' + email + '?subject=' + encodeURIComponent('银勺小说站投稿');
     const content =
       '<div class="page-heading"><span class="eyebrow">SUBMISSIONS · 投稿</span><h1>把你的故事寄给银勺</h1><p>翻译作品与原创作品都欢迎投稿，两类都可以。写一封邮件，把故事交给苏打。</p></div>' +

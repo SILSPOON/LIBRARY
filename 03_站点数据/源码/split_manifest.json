@@ -260,9 +260,9 @@
    "gzip_bytes": 42494
   },
   "js": {
-   "file": "05_站点资源/app.1b4c5a330a.js",
-   "raw_bytes": 206267,
-   "gzip_bytes": 55717
+   "file": "05_站点资源/app.acb13dbf15.js",
+   "raw_bytes": 206270,
+   "gzip_bytes": 55714
   }
  },
  "catalog": {
@@ -276,6 +276,6 @@
  "index": {
   "file": "index.html",
   "raw_bytes": 1717,
-  "gzip_bytes": 1000
+  "gzip_bytes": 999
  }
 }
