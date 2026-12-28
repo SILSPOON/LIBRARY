@@ -3027,3 +3027,26 @@ html.motion-off .rec-cover:hover .rec-cover__blur{transform:scale(1.08)!importan
 .detail-hero::before{display:block!important;}
 html[data-theme="dark"] .detail-hero__bg{filter:blur(36px) saturate(.9) brightness(.58)!important;}
 html[data-tone] .detail-hero__bg{display:block!important;}
+
+/* =========================================================
+   V25：移动端阅读界面横向溢出修复
+   窄屏下 .reader-screen 的 1fr 与 .reader-main 的隐式网格列会被顶栏
+   最小内容宽度撑开（320–390px 手机上右侧会超出屏幕）。将列轨道限制为
+   minmax(0,1fr)，并让标题区域可收缩省略，保证阅读器始终贴合视口宽度。
+   ========================================================= */
+.reader-main{grid-template-columns:minmax(0,1fr);}
+.reader-topbar{min-width:0;}
+.top-left{flex:1 1 auto;min-width:0;}
+.reader-book{flex:1 1 auto;min-width:0;overflow:hidden;}
+.reader-book strong,.reader-book span{max-width:100%;}
+.top-actions{flex:0 0 auto;}
+@media (max-width:960px){
+  .reader-screen{grid-template-columns:minmax(0,1fr);}
+}
+@media (max-width:350px){
+  .reader-topbar{padding-left:48px!important;padding-right:8px!important;gap:5px;}
+  .top-left{gap:4px;}
+  .top-actions{gap:4px;}
+  .top-left .reader-logo{width:32px;height:32px;}
+  .top-actions .mode-switch button{padding:6px 6px;}
+}
