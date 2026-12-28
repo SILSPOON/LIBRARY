@@ -2979,15 +2979,15 @@ html[data-theme="dark"] .jump-panel p{color:#a9c4d8;}
 }
 
 /* =========================================================
-   V22：新 Logo（蹄子收在边框内，勺子向右探出边框）
-   新素材为 419×317 横幅透明 PNG：以底边/左边贴齐边框内沿，
-   高度适配容器内高，因此底部蹄子不会越出边框，右侧勺子自然探出。
+   V22/V24：新 Logo（蹄子收在边框内，勺子向右探出边框，耳朵可向左越框）
+   新素材为 419×317 横幅透明 PNG：以底边贴齐边框内沿、高度适配容器内高，
+   并整体稍向左移，因此底部蹄子不会越出边框；左侧耳朵可越框，右侧勺子自然探出。
    ========================================================= */
 .brand-logo,.reader-logo,.toc-home,.reader-loading__logo{
   position:relative!important;overflow:visible!important;padding:0!important;
 }
 .brand-logo img,.reader-logo img,.reader-loading__logo img,.toc-home img{
-  position:absolute!important;left:0!important;bottom:0!important;top:auto!important;right:auto!important;
+  position:absolute!important;left:-7%!important;bottom:0!important;top:auto!important;right:auto!important;
   width:auto!important;height:100%!important;max-width:none!important;max-height:none!important;
   object-fit:contain!important;transform:none!important;margin:0!important;display:block!important;flex:none!important;
 }
@@ -2996,3 +2996,34 @@ html[data-theme="dark"] .jump-panel p{color:#a9c4d8;}
 .topnav-brand{gap:24px!important;}
 .top-left .reader-logo{margin-right:8px!important;}
 .toc-home{margin-right:8px!important;}
+
+/* =========================================================
+   V24：小说图填不满容器时，周围用原图的虚化铺满（常见毛玻璃底效果）
+   适用于列表卡片、首页推荐大图，以及详情页头图背景
+   ========================================================= */
+.novel-cover .cover-blur,
+.rec-cover .rec-cover__blur{
+  display:block!important;
+  position:absolute!important;
+  inset:-14%!important;
+  z-index:0!important;
+  width:128%!important;
+  height:128%!important;
+  max-width:none!important;
+  object-fit:cover!important;
+  filter:blur(22px) saturate(1.06) brightness(.93)!important;
+  opacity:.9!important;
+  transform:scale(1.08)!important;
+  pointer-events:none!important;
+  transition:opacity .5s,transform .8s cubic-bezier(.2,.8,.2,1)!important;
+}
+.novel-cover:hover .cover-blur,.novel-cover:focus-visible .cover-blur{opacity:.97!important;transform:scale(1.12)!important;}
+.rec-cover:hover .rec-cover__blur{opacity:.97!important;transform:scale(1.12)!important;}
+.rec-cover__img{z-index:1!important;}
+html.motion-off .novel-cover:hover .cover-blur,html.motion-off .novel-cover:focus-visible .cover-blur,
+html.motion-off .rec-cover:hover .rec-cover__blur{transform:scale(1.08)!important;opacity:.9!important;transition:none!important;}
+/* 详情页：让原图虚化成为整块头图的底，保留深色渐变保证白字可读 */
+.detail-hero__bg{display:block!important;}
+.detail-hero::before{display:block!important;}
+html[data-theme="dark"] .detail-hero__bg{filter:blur(36px) saturate(.9) brightness(.58)!important;}
+html[data-tone] .detail-hero__bg{display:block!important;}

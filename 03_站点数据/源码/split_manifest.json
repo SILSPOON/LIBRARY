@@ -1,10 +1,10 @@
 {
  "chunks": {
   "001": {
-   "file": "05_数据/details-001.2c5fca9adc.js",
+   "file": "05_数据/details-001.70aae3547e.js",
    "books": 50,
-   "raw_bytes": 43097,
-   "gzip_bytes": 14924
+   "raw_bytes": 43573,
+   "gzip_bytes": 14950
   },
   "002": {
    "file": "05_数据/details-002.e35493d02c.js",
@@ -255,20 +255,20 @@
  },
  "assets": {
   "css": {
-   "file": "05_站点资源/styles.1e9a3a76d3.css",
-   "raw_bytes": 222136,
-   "gzip_bytes": 41606
+   "file": "05_站点资源/styles.9871da5b37.css",
+   "raw_bytes": 223841,
+   "gzip_bytes": 42099
   },
   "js": {
-   "file": "05_站点资源/app.1842a9e44e.js",
+   "file": "05_站点资源/app.1b4c5a330a.js",
    "raw_bytes": 206267,
-   "gzip_bytes": 55718
+   "gzip_bytes": 55717
   }
  },
  "catalog": {
-  "file": "05_数据/catalog.f12ad0b2c8.js",
+  "file": "05_数据/catalog.100a396c83.js",
   "raw_bytes": 1204515,
-  "gzip_bytes": 348777
+  "gzip_bytes": 348781
  },
  "summary_truncated": 1183,
  "chunk_size": 50,
@@ -276,6 +276,6 @@
  "index": {
   "file": "index.html",
   "raw_bytes": 1717,
-  "gzip_bytes": 1000
+  "gzip_bytes": 1001
  }
 }
