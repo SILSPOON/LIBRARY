@@ -2977,3 +2977,22 @@ html[data-theme="dark"] .jump-panel p{color:#a9c4d8;}
   .jump-title{display:none;}
   .jump-panel__char img{width:58px;height:58px;}
 }
+
+/* =========================================================
+   V22：新 Logo（蹄子收在边框内，勺子向右探出边框）
+   新素材为 419×317 横幅透明 PNG：以底边/左边贴齐边框内沿，
+   高度适配容器内高，因此底部蹄子不会越出边框，右侧勺子自然探出。
+   ========================================================= */
+.brand-logo,.reader-logo,.toc-home,.reader-loading__logo{
+  position:relative!important;overflow:visible!important;padding:0!important;
+}
+.brand-logo img,.reader-logo img,.reader-loading__logo img,.toc-home img{
+  position:absolute!important;left:0!important;bottom:0!important;top:auto!important;right:auto!important;
+  width:auto!important;height:100%!important;max-width:none!important;max-height:none!important;
+  object-fit:contain!important;transform:none!important;margin:0!important;display:block!important;flex:none!important;
+}
+/* 为探出的勺子留出间距，避免压住右侧文字/按钮 */
+.sidebar .brand{gap:24px!important;}
+.topnav-brand{gap:24px!important;}
+.top-left .reader-logo{margin-right:8px!important;}
+.toc-home{margin-right:8px!important;}
