@@ -132,7 +132,7 @@
     { id: 'soda', name: '苏打', sub: '柠黄 · 青柠 · 藕紫', swatches: ['#F7F296', '#DEFC63', '#B8E927', '#C7B2DE'], light: '#f5f7e8', dark: '#13150d' }
   ];
   const TONE_IDS = TONES.map(function (t) { return t.id; });
-  const DEFAULT_SETTINGS = { mode: 'double', theme: 'light', tone: 'yinshao', fontSize: 18, lineHeight: 1.9, fontFamily: 'serif', paper: 'white', pageMargin: 32, motion: true, pcNav: 'side', showSex: false, showGore: false };
+  const DEFAULT_SETTINGS = { mode: 'double', theme: 'light', tone: 'yinshao', fontSize: 18, lineHeight: 1.9, fontFamily: 'serif', fontWeight: 'regular', paper: 'white', pageMargin: 32, motion: true, pcNav: 'side', showSex: false, showGore: false };
   const FONT_MIN = 8, FONT_MAX = 30;
   const MARGIN_MIN = 0, MARGIN_MAX = 80;
   const IMG_ZOOM_MAX = 8;
@@ -190,6 +190,7 @@
     s.fontSize = Math.max(FONT_MIN, Math.min(FONT_MAX, Number(s.fontSize) || DEFAULT_SETTINGS.fontSize));
     if ([1.65, 1.9, 2.15].indexOf(Number(s.lineHeight)) < 0) s.lineHeight = DEFAULT_SETTINGS.lineHeight;
     if (['serif', 'sans'].indexOf(s.fontFamily) < 0) s.fontFamily = DEFAULT_SETTINGS.fontFamily;
+    if (['regular', 'bold'].indexOf(s.fontWeight) < 0) s.fontWeight = DEFAULT_SETTINGS.fontWeight;
     if (['white', 'warm', 'mist'].indexOf(s.paper) < 0) s.paper = DEFAULT_SETTINGS.paper;
     const pm = Number(s.pageMargin);
     s.pageMargin = Number.isFinite(pm) ? clamp(Math.round(pm), MARGIN_MIN, MARGIN_MAX) : DEFAULT_SETTINGS.pageMargin;
@@ -240,6 +241,7 @@
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
     document.documentElement.dataset.tone = tone.id;
     document.documentElement.dataset.pcNav = settings.pcNav === 'top' ? 'top' : 'side';
+    document.documentElement.dataset.weight = settings.fontWeight === 'bold' ? 'bold' : 'regular';
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', dark ? tone.dark : tone.light);
   }
@@ -1946,6 +1948,7 @@ const CHAR_ALIASES = {
           '<input class="range" id="marginRange" type="range" min="0" max="80" step="1" value="32" aria-label="页边距，可调到 0 像素">' +
           '<p class="setting-hint">页边距 0–80 px，调到 0 时文字和插图会贴近页边；漫画按一张图一页直接展示，普通插图也会直接显示，左右撑满页边距。</p>' +
           '<div class="setting-line"><span>行距</span><div class="mini-seg"><button type="button" data-lh-opt="1.65">紧凑</button><button type="button" data-lh-opt="1.9">标准</button><button type="button" data-lh-opt="2.15">宽松</button></div></div>' +
+          '<div class="setting-line"><span>粗细</span><div class="mini-seg"><button type="button" data-weight-opt="regular">原字体</button><button type="button" data-weight-opt="bold">粗体</button></div></div>' +
           '<div class="setting-line"><span>阅读字体</span><div class="mini-seg"><button type="button" data-family-opt="serif">宋体</button><button type="button" data-family-opt="sans">黑体</button></div></div>' +
           '<div class="settings-preview" id="settingsPreview" data-paper="white"><div class="settings-preview__label">PREVIEW · 试读效果</div><p>很久很久以前，白银勺勺过着井井有条的生活。她的朋友、她的房子、她的学校，一切都对她这样将要出马头地的年轻淑女而言再合适不过。很久很久以前，白银勺勺生活在一座生机勃勃的不夜城里，居住在无数傲然耸立的高塔当中。——《白银准则》</p></div>' +
         '</section>' +
@@ -1990,6 +1993,7 @@ const CHAR_ALIASES = {
     const mv = $('#marginValue'); if (mv) mv.textContent = settings.pageMargin + ' px';
     const mr = $('#marginRange'); if (mr) mr.value = settings.pageMargin;
     $$('[data-lh-opt]').forEach(function (b) { b.classList.toggle('is-active', Number(b.dataset.lhOpt) === Number(settings.lineHeight)); });
+    $$('[data-weight-opt]').forEach(function (b) { b.classList.toggle('is-active', b.dataset.weightOpt === settings.fontWeight); });
     $$('[data-family-opt]').forEach(function (b) { b.classList.toggle('is-active', b.dataset.familyOpt === settings.fontFamily); });
     $$('[data-paper-opt]').forEach(function (b) { b.classList.toggle('is-active', b.dataset.paperOpt === settings.paper); });
     $$('[data-tone-opt]').forEach(function (b) {
@@ -2021,6 +2025,7 @@ const CHAR_ALIASES = {
         p.style.fontSize = settings.fontSize + 'px';
         p.style.lineHeight = String(settings.lineHeight);
         p.style.fontFamily = settings.fontFamily === 'sans' ? 'var(--font-sans)' : 'var(--font-serif)';
+        p.style.fontWeight = settings.fontWeight === 'bold' ? '700' : '400';
       }
     }
   }
@@ -2072,6 +2077,9 @@ const CHAR_ALIASES = {
     if (mRange) mRange.addEventListener('input', function () { setMargin(Number(mRange.value)); });
     $$('[data-lh-opt]').forEach(function (b) {
       b.addEventListener('click', function () { settings.lineHeight = Number(b.dataset.lhOpt); saveSettings(); syncSettingsUI(); });
+    });
+    $$('[data-weight-opt]').forEach(function (b) {
+      b.addEventListener('click', function () { settings.fontWeight = b.dataset.weightOpt; saveSettings(); syncSettingsUI(); });
     });
     $$('[data-family-opt]').forEach(function (b) {
       b.addEventListener('click', function () { settings.fontFamily = b.dataset.familyOpt; saveSettings(); syncSettingsUI(); });
@@ -2276,6 +2284,7 @@ const CHAR_ALIASES = {
     reader.bookEl.style.setProperty('--r-font-size', settings.fontSize + 'px');
     reader.bookEl.style.setProperty('--r-lh', String(settings.lineHeight));
     reader.bookEl.dataset.family = settings.fontFamily;
+    reader.bookEl.dataset.weight = settings.fontWeight;
     reader.pageL.style.left = (pw / 2) + 'px';
     if (sp === 2) {
       reader.pageR.style.display = 'block';
@@ -2658,6 +2667,7 @@ const CHAR_ALIASES = {
     const mrv = $('#popMarginValue'); if (mrv) mrv.textContent = settings.pageMargin + ' px';
     const mrr = $('#popMarginRange'); if (mrr) mrr.value = settings.pageMargin;
     $$('[data-lh]', pop).forEach(function (b) { b.classList.toggle('is-active', Number(b.dataset.lh) === Number(settings.lineHeight)); });
+    $$('[data-weight]', pop).forEach(function (b) { b.classList.toggle('is-active', b.dataset.weight === settings.fontWeight); });
     $$('[data-family]', pop).forEach(function (b) { b.classList.toggle('is-active', b.dataset.family === settings.fontFamily); });
     $$('[data-paper]', pop).forEach(function (b) { b.classList.toggle('is-active', b.dataset.paper === settings.paper); });
   }
@@ -2790,6 +2800,11 @@ const CHAR_ALIASES = {
         const lhBtn = e.target.closest('[data-lh]');
         if (lhBtn) {
           settings.lineHeight = Number(lhBtn.dataset.lh);
+          saveSettings(); syncTypePop(); relayout(true); return;
+        }
+        const weightBtn = e.target.closest('[data-weight]');
+        if (weightBtn) {
+          settings.fontWeight = weightBtn.dataset.weight === 'bold' ? 'bold' : 'regular';
           saveSettings(); syncTypePop(); relayout(true); return;
         }
         const famBtn = e.target.closest('[data-family]');
@@ -3008,6 +3023,8 @@ const CHAR_ALIASES = {
                   '<input class="range pop-range" id="popMarginRange" type="range" min="0" max="80" step="1" value="' + settings.pageMargin + '" aria-label="页边距，可调到 0 像素"></div>' +
                 '<div class="type-group"><div class="type-group__head"><span>行距</span></div><div class="mini-options">' +
                   '<button type="button" class="mini-option" data-lh="1.65">紧凑</button><button type="button" class="mini-option" data-lh="1.9">标准</button><button type="button" class="mini-option" data-lh="2.15">宽松</button></div></div>' +
+                '<div class="type-group"><div class="type-group__head"><span>粗细</span></div><div class="mini-options">' +
+                  '<button type="button" class="mini-option" data-weight="regular">原字体</button><button type="button" class="mini-option" data-weight="bold">粗体</button></div></div>' +
                 '<div class="type-group"><div class="type-group__head"><span>字体</span></div><div class="mini-options">' +
                   '<button type="button" class="mini-option" data-family="serif">宋体 · 书卷</button><button type="button" class="mini-option" data-family="sans">黑体 · 清爽</button></div></div>' +
                 '<div class="type-group"><div class="type-group__head"><span>纸张</span></div><div class="paper-mini">' +

@@ -2821,19 +2821,21 @@ html[data-theme="dark"] .game-over{background-color:rgba(15,22,29,.9);}
 }
 
 /* =========================================================
-   V19：更粗的衬线字体
+   V19/V21：字体粗细模式（原字体 / 粗体）
+   默认「原字体」保留各元素原有字重；只有选择「粗体」时才切换到加粗衬线
    ========================================================= */
-/* 中文衬线标题统一切到 Noto Serif SC Black（900），正文衬线也加粗一档；英文衬线改为 Playfair Display */
-.brand-text strong,.sidebar .brand-text strong,.topnav .brand-text strong,
-.side-note__title,.hero h1,.shelf-hero h1,.list-title h2,.novel-title,.empty h3,
-.tag-hero h1,.page-heading h1,.tag-group__head h2,.detail-hero h1,.chapters-head h2,
-.side-cover__txt strong,.setting-head h2,.last-read strong,.toc-book strong,.reader-book strong,
-.end-note span,.featured-head h1,.rec-title,.work-card h2,.book-subhead,.reader-loading strong,
-.tone-card__text b,.char-hero h1,.age-gate__copy h2,.submit-panel__copy h2,
-.submit-panel__art figcaption b,.char-bio__head h2,.game-head h2,.game-over b{font-weight:900;}
-.synopsis{font-weight:700;}
-.book,.book[data-family=serif] p,.book[data-family=serif] blockquote.choice-quote,.book[data-family=serif] ol{font-weight:700;}
-.site-footer b{font-weight:800;}
+html[data-weight="bold"] .brand-text strong,html[data-weight="bold"] .sidebar .brand-text strong,html[data-weight="bold"] .topnav .brand-text strong,
+html[data-weight="bold"] .side-note__title,html[data-weight="bold"] .hero h1,html[data-weight="bold"] .shelf-hero h1,html[data-weight="bold"] .list-title h2,html[data-weight="bold"] .novel-title,html[data-weight="bold"] .empty h3,
+html[data-weight="bold"] .tag-hero h1,html[data-weight="bold"] .page-heading h1,html[data-weight="bold"] .tag-group__head h2,html[data-weight="bold"] .detail-hero h1,html[data-weight="bold"] .chapters-head h2,
+html[data-weight="bold"] .side-cover__txt strong,html[data-weight="bold"] .setting-head h2,html[data-weight="bold"] .last-read strong,html[data-weight="bold"] .toc-book strong,html[data-weight="bold"] .reader-book strong,
+html[data-weight="bold"] .end-note span,html[data-weight="bold"] .featured-head h1,html[data-weight="bold"] .rec-title,html[data-weight="bold"] .work-card h2,html[data-weight="bold"] .book-subhead,html[data-weight="bold"] .reader-loading strong,
+html[data-weight="bold"] .tone-card__text b,html[data-weight="bold"] .char-hero h1,html[data-weight="bold"] .age-gate__copy h2,html[data-weight="bold"] .submit-panel__copy h2,
+html[data-weight="bold"] .submit-panel__art figcaption b,html[data-weight="bold"] .char-bio__head h2,html[data-weight="bold"] .game-head h2,html[data-weight="bold"] .game-over b{font-weight:900;}
+html[data-weight="bold"] .synopsis{font-weight:700;}
+html[data-weight="bold"] .site-footer b{font-weight:800;}
+html[data-weight="bold"] .jump-title b,html[data-weight="bold"] .jump-panel h2,html[data-weight="bold"] .jump-panel__char b{font-weight:900;}
+.book{font-weight:400;}
+.book[data-weight="bold"],.book[data-weight="bold"] p,.book[data-weight="bold"] blockquote.choice-quote,.book[data-weight="bold"] ol{font-weight:700;}
 .rec-title{overflow-wrap:anywhere;}
 
 .jump-entry{text-decoration:none;color:inherit;cursor:pointer;border-radius:12px;transition:margin .2s,padding .2s,background-color .2s;}
@@ -2893,7 +2895,7 @@ html[data-theme="dark"] .jump-bg-card{background:rgba(236,246,253,.92);}
 .jump-back svg{width:14px;height:14px;}
 html[data-theme="dark"] .jump-back{background:rgba(21,38,52,.9);border-color:#3d5d74;color:#e8f3fb;}
 .jump-title{display:flex;flex-direction:column;align-items:center;min-width:0;line-height:1.2;text-align:center;}
-.jump-title b{font-family:var(--font-serif);font-size:clamp(18px,2.4vw,26px);font-weight:900;letter-spacing:.08em;color:#17344e;}
+.jump-title b{font-family:var(--font-serif);font-size:clamp(18px,2.4vw,26px);font-weight:700;letter-spacing:.08em;color:#17344e;}
 .jump-title span{margin-top:2px;font-family:var(--font-en);font-size:9.5px;letter-spacing:.14em;color:#4f718b;}
 html[data-theme="dark"] .jump-title b{color:#eef7fd;}
 html[data-theme="dark"] .jump-title span{color:#9fc2da;}
@@ -2941,12 +2943,12 @@ html[data-theme="dark"] .jump-overlay{background:rgba(12,25,36,.42);}
 }
 html[data-theme="dark"] .jump-panel{background:rgba(21,38,52,.95);border-color:#38556c;color:#eaf4fb;}
 .jump-panel__kicker{font-family:var(--font-en);font-size:11px;letter-spacing:.12em;color:#5d7d96;}
-.jump-panel h2{margin:6px 0 4px;font-family:var(--font-serif);font-size:clamp(26px,4vw,32px);font-weight:900;line-height:1.2;color:#17324a;}
+.jump-panel h2{margin:6px 0 4px;font-family:var(--font-serif);font-size:clamp(26px,4vw,32px);font-weight:700;line-height:1.2;color:#17324a;}
 html[data-theme="dark"] .jump-panel h2{color:#eef7fd;}
 .jump-panel__char{display:flex;align-items:center;justify-content:center;gap:11px;margin:13px 0 10px;}
 .jump-panel__char img{width:66px;height:66px;flex:none;object-fit:contain;padding:3px;border:1px solid rgba(70,110,145,.28);border-radius:14px;background:#fff;}
 .jump-panel__char div{text-align:left;font-size:11px;line-height:1.55;color:#58748b;}
-.jump-panel__char b{display:block;margin-top:1px;font-family:var(--font-serif);font-size:16px;font-weight:900;color:#1e3c55;}
+.jump-panel__char b{display:block;margin-top:1px;font-family:var(--font-serif);font-size:16px;font-weight:700;color:#1e3c55;}
 html[data-theme="dark"] .jump-panel__char div{color:#a9c4d8;}
 html[data-theme="dark"] .jump-panel__char b{color:#eef7fd;}
 .jump-panel p{margin:8px 0 14px;font-size:12px;line-height:1.7;color:#5a7890;}
