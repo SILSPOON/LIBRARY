@@ -1217,7 +1217,7 @@
     return '<section class="shelf-hero pending-hero" aria-labelledby="pendingTitle">' +
       '<div class="shelf-hero__copy">' +
         '<span class="eyebrow">TO BE TRANSLATED · 待翻译书架</span>' +
-        '<h1 id="pendingTitle">还在等一场<em>翻译</em>的奇遇</h1>' +
+        '<h1 id="pendingTitle">待翻译</h1>' +
         '<p>这里收着 ' + PENDING.length + ' 篇来自 FimFiction 的银勺同人英文原作。它们在等一位译者，也在等愿意先读原文的你。想搜到它们、或在角色标签页里看到它们，记得勾选「待翻译」。</p>' +
         '<div class="hero-actions">' +
           '<a class="btn btn--primary" href="#/">' + ICONS.bookOpen + '回到银勺藏书阁</a>' +
@@ -1269,7 +1269,7 @@ const CHAR_ALIASES = {
       '<section class="char-hero" aria-labelledby="charTitle">' +
         '<div class="char-hero__copy">' +
           '<span class="eyebrow">CHARACTER INDEX · 角色图鉴</span>' +
-          '<h1 id="charTitle">按头像，认一认故事里的角色</h1>' +
+          '<h1 id="charTitle">角色</h1>' +
           '<p>全站 ' + DATA.tags.length + ' 枚标签中有 <b>' + total + '</b> 个角色标签（作品数包含待翻译原作）。每一张头像都对应一位角色或 OC，点开就能看到 TA 登场的全部作品。</p>' +
         '</div>' +
         '<div class="char-hero__stat"><b>' + total + '</b><span>CHARACTERS</span></div>' +
@@ -1958,7 +1958,7 @@ const CHAR_ALIASES = {
           '<div class="setting-line"><span>行距</span><div class="mini-seg"><button type="button" data-lh-opt="1.65">紧凑</button><button type="button" data-lh-opt="1.9">标准</button><button type="button" data-lh-opt="2.15">宽松</button></div></div>' +
           '<div class="setting-line"><span>粗细</span><div class="mini-seg"><button type="button" data-weight-opt="regular">原字体</button><button type="button" data-weight-opt="bold">粗体</button></div></div>' +
           '<div class="setting-line"><span>阅读字体</span><div class="mini-seg"><button type="button" data-family-opt="serif">宋体</button><button type="button" data-family-opt="sans">黑体</button></div></div>' +
-          '<div class="settings-preview" id="settingsPreview" data-paper="white"><div class="settings-preview__label">PREVIEW · 试读效果</div><p>很久很久以前，白银勺勺过着井井有条的生活。她的朋友、她的房子、她的学校，一切都对她这样将要出马头地的年轻淑女而言再合适不过。很久很久以前，白银勺勺生活在一座生机勃勃的不夜城里，居住在无数傲然耸立的高塔当中。——《白银准则》</p></div>' +
+          '<div class="settings-preview" id="settingsPreview" data-paper="white"><div class="settings-preview__label">PREVIEW · 试读效果</div><p>很久很久以前，白银勺勺过着井井有条的生活。她的朋友、她的房子、她的学校，一切都对她这样将要出马头地的年轻淑女而言再合适不过。很久很久以前，白银勺勺生活在一座生机勃勃的不夜城里，居住在无数傲然耸立的高塔当中。<br>——《白银准则》</p></div>' +
         '</section>' +
         '<section class="setting-card" aria-labelledby="setModeTitle">' +
           '<div class="setting-head"><span class="setting-no">01</span><div><h2 id="setModeTitle">阅读版式</h2><p>决定打开一本书时，是一页专注，还是两页并排。</p></div></div>' +
@@ -2800,27 +2800,27 @@ const CHAR_ALIASES = {
         if (willOpen) syncTypePop();
       });
       pop.addEventListener('click', function (e) {
-        const stepBtn = e.target.closest('[data-font-step]');
+        const stepBtn = e.target.closest('button[data-font-step]');
         if (stepBtn) {
           settings.fontSize = clamp(settings.fontSize + Number(stepBtn.dataset.fontStep), FONT_MIN, FONT_MAX);
           saveSettings(); syncTypePop(); relayout(true); return;
         }
-        const lhBtn = e.target.closest('[data-lh]');
+        const lhBtn = e.target.closest('button[data-lh]');
         if (lhBtn) {
           settings.lineHeight = Number(lhBtn.dataset.lh);
           saveSettings(); syncTypePop(); relayout(true); return;
         }
-        const weightBtn = e.target.closest('[data-weight]');
+        const weightBtn = e.target.closest('button[data-weight]');
         if (weightBtn) {
           settings.fontWeight = weightBtn.dataset.weight === 'bold' ? 'bold' : 'regular';
           saveSettings(); syncTypePop(); relayout(true); return;
         }
-        const famBtn = e.target.closest('[data-family]');
+        const famBtn = e.target.closest('button[data-family]');
         if (famBtn) {
           settings.fontFamily = famBtn.dataset.family;
           saveSettings(); syncTypePop(); relayout(true); return;
         }
-        const paperBtn = e.target.closest('[data-paper]');
+        const paperBtn = e.target.closest('button[data-paper]');
         if (paperBtn) {
           settings.paper = paperBtn.dataset.paper;
           saveSettings(); reader.shell.dataset.paper = settings.paper; syncTypePop();

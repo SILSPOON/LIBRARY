@@ -1,0 +1,10 @@
+# 银勺小说站 robots.txt
+User-agent: *
+Allow: /
+Disallow: /03_站点数据/
+Disallow: /03_%E7%AB%99%E7%82%B9%E6%95%B0%E6%8D%AE/
+Disallow: /%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.txt
+Disallow: /wrangler.jsonc
+Disallow: /README.md
+
+Sitemap: https://silspoon.github.io/LIBRARY/sitemap.xml

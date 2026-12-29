@@ -9,7 +9,7 @@
   if (!DATA) throw new Error('站点目录数据未加载');
   const COVER_BASE_MAIN = '02_%E5%9B%BE%E7%89%87/%E5%B0%81%E9%9D%A2/%E4%B8%BB%E7%AB%99/';
   const COVER_BASE_PENDING = '02_%E5%9B%BE%E7%89%87/%E5%B0%81%E9%9D%A2/%E5%BE%85%E7%BF%BB%E8%AF%91/';
-  const DETAIL_CHUNKS = {"001":"05_数据/details-001.2716786d78.js","002":"05_数据/details-002.e35493d02c.js","003":"05_数据/details-003.a4edbce221.js","004":"05_数据/details-004.050ed4ec59.js","005":"05_数据/details-005.9c0a4df424.js","006":"05_数据/details-006.33ae1a0cb3.js","007":"05_数据/details-007.958dee42cd.js","008":"05_数据/details-008.975ad52d90.js","009":"05_数据/details-009.c8b5c41388.js","010":"05_数据/details-010.ea6c66a779.js","011":"05_数据/details-011.11a7e56d4d.js","012":"05_数据/details-012.e339eb9e1f.js","013":"05_数据/details-013.fbbf752fed.js","014":"05_数据/details-014.16c0bcbb16.js","015":"05_数据/details-015.9bd4243f8b.js","016":"05_数据/details-016.9a7c01e9e9.js","017":"05_数据/details-017.624df9d5ca.js","018":"05_数据/details-018.74dd1b1ef1.js","019":"05_数据/details-019.f4457bf6e0.js","020":"05_数据/details-020.4de0b404d8.js","021":"05_数据/details-021.53c62588c7.js","022":"05_数据/details-022.d83578acb0.js","023":"05_数据/details-023.4ba6be05ca.js","024":"05_数据/details-024.7b59c23456.js","025":"05_数据/details-025.6690f1e391.js","026":"05_数据/details-026.4fbca492f5.js","027":"05_数据/details-027.7c27cdb5a6.js","028":"05_数据/details-028.e07b85e892.js","029":"05_数据/details-029.2b49969296.js","030":"05_数据/details-030.2876c43830.js","031":"05_数据/details-031.7c3c96573a.js","032":"05_数据/details-032.81062366ea.js","033":"05_数据/details-033.b3d72e5541.js","034":"05_数据/details-034.4d5a02c5bf.js","035":"05_数据/details-035.7e31bf52b6.js","036":"05_数据/details-036.118f922a55.js","037":"05_数据/details-037.bf53f4a157.js","038":"05_数据/details-038.d9a13292fb.js","039":"05_数据/details-039.50f3b34f91.js","040":"05_数据/details-040.d0591379df.js","041":"05_数据/details-041.eb858976e2.js","042":"05_数据/details-042.215d00aa64.js"};
+  const DETAIL_CHUNKS = {"001":"05_数据/details-001.e7ae4ff7e0.js","002":"05_数据/details-002.e35493d02c.js","003":"05_数据/details-003.a4edbce221.js","004":"05_数据/details-004.050ed4ec59.js","005":"05_数据/details-005.9c0a4df424.js","006":"05_数据/details-006.33ae1a0cb3.js","007":"05_数据/details-007.958dee42cd.js","008":"05_数据/details-008.975ad52d90.js","009":"05_数据/details-009.f28dd6a810.js","010":"05_数据/details-010.ea6c66a779.js","011":"05_数据/details-011.11a7e56d4d.js","012":"05_数据/details-012.e339eb9e1f.js","013":"05_数据/details-013.fbbf752fed.js","014":"05_数据/details-014.16c0bcbb16.js","015":"05_数据/details-015.9bd4243f8b.js","016":"05_数据/details-016.9a7c01e9e9.js","017":"05_数据/details-017.624df9d5ca.js","018":"05_数据/details-018.74dd1b1ef1.js","019":"05_数据/details-019.f4457bf6e0.js","020":"05_数据/details-020.4de0b404d8.js","021":"05_数据/details-021.53c62588c7.js","022":"05_数据/details-022.d83578acb0.js","023":"05_数据/details-023.4ba6be05ca.js","024":"05_数据/details-024.7b59c23456.js","025":"05_数据/details-025.6690f1e391.js","026":"05_数据/details-026.4fbca492f5.js","027":"05_数据/details-027.7c27cdb5a6.js","028":"05_数据/details-028.e07b85e892.js","029":"05_数据/details-029.2b49969296.js","030":"05_数据/details-030.2876c43830.js","031":"05_数据/details-031.7c3c96573a.js","032":"05_数据/details-032.81062366ea.js","033":"05_数据/details-033.b3d72e5541.js","034":"05_数据/details-034.4d5a02c5bf.js","035":"05_数据/details-035.7e31bf52b6.js","036":"05_数据/details-036.118f922a55.js","037":"05_数据/details-037.bf53f4a157.js","038":"05_数据/details-038.d9a13292fb.js","039":"05_数据/details-039.50f3b34f91.js","040":"05_数据/details-040.d0591379df.js","041":"05_数据/details-041.eb858976e2.js","042":"05_数据/details-042.215d00aa64.js"};
   const DETAIL_CHUNK_SIZE = 50;
   function hydrateCatalogNovel(o) {
     if (!o || o.id != null && Array.isArray(o.chapters) && o.cover) return o;
@@ -1217,7 +1217,7 @@
     return '<section class="shelf-hero pending-hero" aria-labelledby="pendingTitle">' +
       '<div class="shelf-hero__copy">' +
         '<span class="eyebrow">TO BE TRANSLATED · 待翻译书架</span>' +
-        '<h1 id="pendingTitle">还在等一场<em>翻译</em>的奇遇</h1>' +
+        '<h1 id="pendingTitle">待翻译</h1>' +
         '<p>这里收着 ' + PENDING.length + ' 篇来自 FimFiction 的银勺同人英文原作。它们在等一位译者，也在等愿意先读原文的你。想搜到它们、或在角色标签页里看到它们，记得勾选「待翻译」。</p>' +
         '<div class="hero-actions">' +
           '<a class="btn btn--primary" href="#/">' + ICONS.bookOpen + '回到银勺藏书阁</a>' +
@@ -1269,7 +1269,7 @@ const CHAR_ALIASES = {
       '<section class="char-hero" aria-labelledby="charTitle">' +
         '<div class="char-hero__copy">' +
           '<span class="eyebrow">CHARACTER INDEX · 角色图鉴</span>' +
-          '<h1 id="charTitle">按头像，认一认故事里的角色</h1>' +
+          '<h1 id="charTitle">角色</h1>' +
           '<p>全站 ' + DATA.tags.length + ' 枚标签中有 <b>' + total + '</b> 个角色标签（作品数包含待翻译原作）。每一张头像都对应一位角色或 OC，点开就能看到 TA 登场的全部作品。</p>' +
         '</div>' +
         '<div class="char-hero__stat"><b>' + total + '</b><span>CHARACTERS</span></div>' +
@@ -1958,7 +1958,7 @@ const CHAR_ALIASES = {
           '<div class="setting-line"><span>行距</span><div class="mini-seg"><button type="button" data-lh-opt="1.65">紧凑</button><button type="button" data-lh-opt="1.9">标准</button><button type="button" data-lh-opt="2.15">宽松</button></div></div>' +
           '<div class="setting-line"><span>粗细</span><div class="mini-seg"><button type="button" data-weight-opt="regular">原字体</button><button type="button" data-weight-opt="bold">粗体</button></div></div>' +
           '<div class="setting-line"><span>阅读字体</span><div class="mini-seg"><button type="button" data-family-opt="serif">宋体</button><button type="button" data-family-opt="sans">黑体</button></div></div>' +
-          '<div class="settings-preview" id="settingsPreview" data-paper="white"><div class="settings-preview__label">PREVIEW · 试读效果</div><p>很久很久以前，白银勺勺过着井井有条的生活。她的朋友、她的房子、她的学校，一切都对她这样将要出马头地的年轻淑女而言再合适不过。很久很久以前，白银勺勺生活在一座生机勃勃的不夜城里，居住在无数傲然耸立的高塔当中。——《白银准则》</p></div>' +
+          '<div class="settings-preview" id="settingsPreview" data-paper="white"><div class="settings-preview__label">PREVIEW · 试读效果</div><p>很久很久以前，白银勺勺过着井井有条的生活。她的朋友、她的房子、她的学校，一切都对她这样将要出马头地的年轻淑女而言再合适不过。很久很久以前，白银勺勺生活在一座生机勃勃的不夜城里，居住在无数傲然耸立的高塔当中。<br>——《白银准则》</p></div>' +
         '</section>' +
         '<section class="setting-card" aria-labelledby="setModeTitle">' +
           '<div class="setting-head"><span class="setting-no">01</span><div><h2 id="setModeTitle">阅读版式</h2><p>决定打开一本书时，是一页专注，还是两页并排。</p></div></div>' +
@@ -2800,27 +2800,27 @@ const CHAR_ALIASES = {
         if (willOpen) syncTypePop();
       });
       pop.addEventListener('click', function (e) {
-        const stepBtn = e.target.closest('[data-font-step]');
+        const stepBtn = e.target.closest('button[data-font-step]');
         if (stepBtn) {
           settings.fontSize = clamp(settings.fontSize + Number(stepBtn.dataset.fontStep), FONT_MIN, FONT_MAX);
           saveSettings(); syncTypePop(); relayout(true); return;
         }
-        const lhBtn = e.target.closest('[data-lh]');
+        const lhBtn = e.target.closest('button[data-lh]');
         if (lhBtn) {
           settings.lineHeight = Number(lhBtn.dataset.lh);
           saveSettings(); syncTypePop(); relayout(true); return;
         }
-        const weightBtn = e.target.closest('[data-weight]');
+        const weightBtn = e.target.closest('button[data-weight]');
         if (weightBtn) {
           settings.fontWeight = weightBtn.dataset.weight === 'bold' ? 'bold' : 'regular';
           saveSettings(); syncTypePop(); relayout(true); return;
         }
-        const famBtn = e.target.closest('[data-family]');
+        const famBtn = e.target.closest('button[data-family]');
         if (famBtn) {
           settings.fontFamily = famBtn.dataset.family;
           saveSettings(); syncTypePop(); relayout(true); return;
         }
-        const paperBtn = e.target.closest('[data-paper]');
+        const paperBtn = e.target.closest('button[data-paper]');
         if (paperBtn) {
           settings.paper = paperBtn.dataset.paper;
           saveSettings(); reader.shell.dataset.paper = settings.paper; syncTypePop();

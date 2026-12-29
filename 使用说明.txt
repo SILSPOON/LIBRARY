@@ -1,7 +1,37 @@
-银勺小说站 · 全站打包（V27 特殊编号与互译链接版）
+银勺小说站 · 全站打包（V30 sitemap 与 robots 版）
 ========================================
 
-【本次变化（2026-12-29，V27）】
+【本次变化（2026-12-29，V30）】
+  1. 新增根目录 sitemap.xml（共 2104 个地址，241.8 KB）：
+     - 6 个主要页面：首页、待翻译、角色、全部标签、工作、投稿。
+     - 1875 部作品详情页（#/book/编号），已排除默认隐藏的 sex / gore 标签作品。
+     - 223 个公开标签页（#/tag/标签名，含 151 个角色标签），已排除 sex / gore 两个敏感标签。
+     - 每项附带 lastmod 2026-12-29；站点基于 hash 路由（#/...），sitemap 已按现有可分享地址列出。
+  2. 新增根目录 robots.txt：允许抓取全站（Allow: /），仅屏蔽 03_站点数据 源码目录、使用说明、README、wrangler 配置；并声明 Sitemap 地址。
+  3. 生成脚本保存为 03_站点数据/源码/make_sitemap.py，后续目录/标签更新后可重新运行 python make_sitemap.py 生成。
+  4. 已同步到 GitHub 部署目录：https://silspoon.github.io/LIBRARY/sitemap.xml 与 https://silspoon.github.io/LIBRARY/robots.txt。
+
+【V29 文案、1/10 编号交换与 128 号标签版（2026-12-29，继续生效）】
+  1. 文案调整：
+     - 设置页试读效果中「——《白银准则》」单独换行显示。
+     - 角色页标题「按头像，认一认故事里的角色」改为「角色」。
+     - 待翻译书架大标题「还在等一场翻译的奇遇」改为「待翻译」。
+  2. 编号 1 / 10 交换：
+     - NO. 01 变为《白银准则》（The Silver Standard，原 NO. 10）；原 NO. 01《亲爱的暮光公主，我叫蛛网，是个幻形灵…》换到 NO. 10。
+     - 封面 cover-01.jpg / cover-10.jpg 内容互换；正文分片键名同步交换（shard-328.js 10→1、shard-327.js 1→10）；site_data.json 与《小说目录.csv》同步更新。
+     - NO. 425《The Silver Standard》的「中文翻译」链接改为指向新的 NO. 01。
+  3. NO. 128《逝罪》新增角色标签「oc:聂克丝」，角色标签「oc:聂克丝」作品数由 21 更新为 22；标签页与角色页可检索到《逝罪》。
+  4. 重建产物：05_数据/catalog.653c1bd605.js（1,176.3 KB，gzip 约 340.8 KB）；05_站点资源/app.54dc5a3567.js（201.9 KB，gzip 约 54.5 KB）；styles.6c8d503b6a.css、详情分片与 index.html 未变。
+  5. 校验：test_v29 全部通过（文案、试读换行、1/10 详情/封面/正文/互译链接、128 号标签与标签页），verify_split.py 0 错误。
+
+【V28 阅读器字体切换修复版（2026-12-29，继续生效）】
+  1. 修复阅读界面 Aa 面板无法切换字体（只有设置页能切换）的问题：
+     - 原因：字体粗细模式会给 <html> 写入 data-weight 属性；Aa 面板点击事件用 e.target.closest('[data-weight]') 判断粗细按钮，点击「宋体/黑体」时会向上匹配到 <html data-weight="regular">，误入粗细分支并把字体重置回 default 后提前返回，导致后面的字体分支永远执行不到。
+     - 修复：Aa 面板内所有选项统一改为限定按钮选择器 closest('button[data-font-step]')、closest('button[data-lh]')、closest('button[data-weight]')、closest('button[data-family]')、closest('button[data-paper]')，不再匹配到页面根节点；切换字体不再误改/重置字体粗细。
+  2. 重建产物：05_站点资源/app.ad1a86e575.js（202.0 KB，gzip 约 54.6 KB）；styles.6c8d503b6a.css、catalog.267173b362.js、详情分片与 index.html 未变。
+  3. 校验：test_v28 桌面端与移动端全部通过（Aa 面板切换字体/粗细/行距/纸张/字号、粗细保持、刷新后持久化、设置页切换字体），verify_split.py 0 错误。
+
+【V27 特殊编号与互译链接版（2026-12-29，继续生效）】
   1. 特殊编号交换：
      - NO. 777：Seven minutes in heaven（Boomstick Mick，原 NO. 1273）
      - NO. 425：The Silver Standard（PatchworkPoltergeist，原 NO. 1382）
