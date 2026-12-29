@@ -64,6 +64,7 @@
       n.dataUrl = d.du || '';
       n.remote = !!d.rm;
       n.totalWeight = d.tw || 0;
+      n.related = Array.isArray(d.rel) ? d.rel : [];
       n.chapters = (d.c || []).map(function (a) {
         return { label: a[0], title: a[1], rawTitle: a[2], chars: a[3], imgs: a[4], weight: a[5], preface: !!a[6] };
       });
@@ -1828,6 +1829,12 @@ const CHAR_ALIASES = {
       '</a>';
     }).join('');
     const resumeBtn = prog ? '<a class="btn btn--glass" href="' + resumeHrefFor(n, prog) + '">' + ICONS.bookmark + '继续阅读 · ' + (n.chapters[prog.ch].preface ? '前言' : '第 ' + n.chapters[prog.ch].label + ' 章') + (prog.percent > 0.01 ? '（' + Math.round(prog.percent * 100) + '%）' : '') + '</a>' : '';
+    const relatedBtns = (n.related || []).map(function (r) {
+      const rb = BOOK.get(Number(r && r.id));
+      if (!rb) return '';
+      const label = r.rel === 'original' ? '英文原作' : '中文翻译';
+      return '<a class="btn btn--glass btn--translation" href="#/book/' + rb.id + '" title="查看《' + esc(rb.rawTitle || rb.title) + '》">' + ICONS.translate + label + ' · ' + esc(rb.title) + ICONS.arrowRight + '</a>';
+    }).join('');
     const detailNote = n.pending
       ? (n.remote ? '英文原作 · 待翻译 · 正文为 FimFiction 原文' : '英文原作 · 待翻译 · 正文暂缺')
       : ((isComicBook(n) ? '漫画作品 · 一张图一页，直接展示 · 支持页边距调整' : '支持单页 / 双页书本式阅读 · 插图直接展示') + (n.chapters.length > 1 ? ' · 已自动拆分章节' : ''));
@@ -1850,6 +1857,7 @@ const CHAR_ALIASES = {
           '<div class="detail-tags" aria-label="作品标签">' + tags + '</div>' +
           '<div class="detail-actions">' +
             '<a class="btn btn--primary" href="#/read/' + n.id + '?ch=0">' + ICONS.bookOpen + '阅读全文' + ICONS.arrowRight + '</a>' +
+            relatedBtns +
             '<button class="btn btn--glass btn--download" type="button" id="downloadBook" aria-label="下载《' + esc(n.rawTitle) + '》全本 TXT">' + ICONS.download + '下载 TXT</button>' +
             resumeBtn +
             '<span class="detail-note">' + detailNote + '</span>' +

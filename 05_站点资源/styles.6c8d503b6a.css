@@ -3050,3 +3050,16 @@ html[data-tone] .detail-hero__bg{display:block!important;}
   .top-left .reader-logo{width:32px;height:32px;}
   .top-actions .mode-switch button{padding:6px 6px;}
 }
+
+/* =========================================================
+   V27：中英互译作品在详情页互相提供跳转入口
+   ========================================================= */
+.btn--translation{color:var(--ink);border-color:var(--blue-3);background:rgba(255,255,255,.76);}
+.btn--translation svg{width:16px;height:16px;flex:none;}
+.btn--translation:hover{background:#fff;border-color:var(--blue-4);color:var(--ink);}
+html[data-theme="dark"] .btn--translation{background:rgba(22,36,49,.86);border-color:#3c6b8c;color:#dce6ef;}
+html[data-theme="dark"] .btn--translation:hover{background:#1e2f3e;border-color:#54a8d8;}
+@media (max-width:560px){
+  .btn--translation{max-width:100%;}
+  .btn--translation:not(:first-child){margin-top:0;}
+}

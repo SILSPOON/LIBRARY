@@ -9,7 +9,7 @@
   if (!DATA) throw new Error('站点目录数据未加载');
   const COVER_BASE_MAIN = '02_%E5%9B%BE%E7%89%87/%E5%B0%81%E9%9D%A2/%E4%B8%BB%E7%AB%99/';
   const COVER_BASE_PENDING = '02_%E5%9B%BE%E7%89%87/%E5%B0%81%E9%9D%A2/%E5%BE%85%E7%BF%BB%E8%AF%91/';
-  const DETAIL_CHUNKS = {"001":"05_数据/details-001.70aae3547e.js","002":"05_数据/details-002.e35493d02c.js","003":"05_数据/details-003.a4edbce221.js","004":"05_数据/details-004.050ed4ec59.js","005":"05_数据/details-005.9c0a4df424.js","006":"05_数据/details-006.33ae1a0cb3.js","007":"05_数据/details-007.958dee42cd.js","008":"05_数据/details-008.975ad52d90.js","009":"05_数据/details-009.7484339a70.js","010":"05_数据/details-010.ea6c66a779.js","011":"05_数据/details-011.11a7e56d4d.js","012":"05_数据/details-012.e339eb9e1f.js","013":"05_数据/details-013.fbbf752fed.js","014":"05_数据/details-014.16c0bcbb16.js","015":"05_数据/details-015.9bd4243f8b.js","016":"05_数据/details-016.44f7e61ac2.js","017":"05_数据/details-017.624df9d5ca.js","018":"05_数据/details-018.3f17d2fe22.js","019":"05_数据/details-019.f4457bf6e0.js","020":"05_数据/details-020.4de0b404d8.js","021":"05_数据/details-021.53c62588c7.js","022":"05_数据/details-022.d83578acb0.js","023":"05_数据/details-023.4ba6be05ca.js","024":"05_数据/details-024.7b59c23456.js","025":"05_数据/details-025.6690f1e391.js","026":"05_数据/details-026.08d0bf42f0.js","027":"05_数据/details-027.7c27cdb5a6.js","028":"05_数据/details-028.5e0193d7de.js","029":"05_数据/details-029.2b49969296.js","030":"05_数据/details-030.2876c43830.js","031":"05_数据/details-031.7c3c96573a.js","032":"05_数据/details-032.81062366ea.js","033":"05_数据/details-033.b3d72e5541.js","034":"05_数据/details-034.4d5a02c5bf.js","035":"05_数据/details-035.e7c9c850b1.js","036":"05_数据/details-036.118f922a55.js","037":"05_数据/details-037.bf53f4a157.js","038":"05_数据/details-038.047d1175ae.js","039":"05_数据/details-039.fdde146443.js","040":"05_数据/details-040.d0591379df.js","041":"05_数据/details-041.eb858976e2.js","042":"05_数据/details-042.215d00aa64.js"};
+  const DETAIL_CHUNKS = {"001":"05_数据/details-001.2716786d78.js","002":"05_数据/details-002.e35493d02c.js","003":"05_数据/details-003.a4edbce221.js","004":"05_数据/details-004.050ed4ec59.js","005":"05_数据/details-005.9c0a4df424.js","006":"05_数据/details-006.33ae1a0cb3.js","007":"05_数据/details-007.958dee42cd.js","008":"05_数据/details-008.975ad52d90.js","009":"05_数据/details-009.c8b5c41388.js","010":"05_数据/details-010.ea6c66a779.js","011":"05_数据/details-011.11a7e56d4d.js","012":"05_数据/details-012.e339eb9e1f.js","013":"05_数据/details-013.fbbf752fed.js","014":"05_数据/details-014.16c0bcbb16.js","015":"05_数据/details-015.9bd4243f8b.js","016":"05_数据/details-016.9a7c01e9e9.js","017":"05_数据/details-017.624df9d5ca.js","018":"05_数据/details-018.74dd1b1ef1.js","019":"05_数据/details-019.f4457bf6e0.js","020":"05_数据/details-020.4de0b404d8.js","021":"05_数据/details-021.53c62588c7.js","022":"05_数据/details-022.d83578acb0.js","023":"05_数据/details-023.4ba6be05ca.js","024":"05_数据/details-024.7b59c23456.js","025":"05_数据/details-025.6690f1e391.js","026":"05_数据/details-026.4fbca492f5.js","027":"05_数据/details-027.7c27cdb5a6.js","028":"05_数据/details-028.e07b85e892.js","029":"05_数据/details-029.2b49969296.js","030":"05_数据/details-030.2876c43830.js","031":"05_数据/details-031.7c3c96573a.js","032":"05_数据/details-032.81062366ea.js","033":"05_数据/details-033.b3d72e5541.js","034":"05_数据/details-034.4d5a02c5bf.js","035":"05_数据/details-035.7e31bf52b6.js","036":"05_数据/details-036.118f922a55.js","037":"05_数据/details-037.bf53f4a157.js","038":"05_数据/details-038.d9a13292fb.js","039":"05_数据/details-039.50f3b34f91.js","040":"05_数据/details-040.d0591379df.js","041":"05_数据/details-041.eb858976e2.js","042":"05_数据/details-042.215d00aa64.js"};
   const DETAIL_CHUNK_SIZE = 50;
   function hydrateCatalogNovel(o) {
     if (!o || o.id != null && Array.isArray(o.chapters) && o.cover) return o;
@@ -64,6 +64,7 @@
       n.dataUrl = d.du || '';
       n.remote = !!d.rm;
       n.totalWeight = d.tw || 0;
+      n.related = Array.isArray(d.rel) ? d.rel : [];
       n.chapters = (d.c || []).map(function (a) {
         return { label: a[0], title: a[1], rawTitle: a[2], chars: a[3], imgs: a[4], weight: a[5], preface: !!a[6] };
       });
@@ -1828,6 +1829,12 @@ const CHAR_ALIASES = {
       '</a>';
     }).join('');
     const resumeBtn = prog ? '<a class="btn btn--glass" href="' + resumeHrefFor(n, prog) + '">' + ICONS.bookmark + '继续阅读 · ' + (n.chapters[prog.ch].preface ? '前言' : '第 ' + n.chapters[prog.ch].label + ' 章') + (prog.percent > 0.01 ? '（' + Math.round(prog.percent * 100) + '%）' : '') + '</a>' : '';
+    const relatedBtns = (n.related || []).map(function (r) {
+      const rb = BOOK.get(Number(r && r.id));
+      if (!rb) return '';
+      const label = r.rel === 'original' ? '英文原作' : '中文翻译';
+      return '<a class="btn btn--glass btn--translation" href="#/book/' + rb.id + '" title="查看《' + esc(rb.rawTitle || rb.title) + '》">' + ICONS.translate + label + ' · ' + esc(rb.title) + ICONS.arrowRight + '</a>';
+    }).join('');
     const detailNote = n.pending
       ? (n.remote ? '英文原作 · 待翻译 · 正文为 FimFiction 原文' : '英文原作 · 待翻译 · 正文暂缺')
       : ((isComicBook(n) ? '漫画作品 · 一张图一页，直接展示 · 支持页边距调整' : '支持单页 / 双页书本式阅读 · 插图直接展示') + (n.chapters.length > 1 ? ' · 已自动拆分章节' : ''));
@@ -1850,6 +1857,7 @@ const CHAR_ALIASES = {
           '<div class="detail-tags" aria-label="作品标签">' + tags + '</div>' +
           '<div class="detail-actions">' +
             '<a class="btn btn--primary" href="#/read/' + n.id + '?ch=0">' + ICONS.bookOpen + '阅读全文' + ICONS.arrowRight + '</a>' +
+            relatedBtns +
             '<button class="btn btn--glass btn--download" type="button" id="downloadBook" aria-label="下载《' + esc(n.rawTitle) + '》全本 TXT">' + ICONS.download + '下载 TXT</button>' +
             resumeBtn +
             '<span class="detail-note">' + detailNote + '</span>' +

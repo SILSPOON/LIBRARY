@@ -1,7 +1,29 @@
-银勺小说站 · 全站打包（V26 投稿邮箱更新版）
+银勺小说站 · 全站打包（V27 特殊编号与互译链接版）
 ========================================
 
-【本次变化（2026-12-28，V26）】
+【本次变化（2026-12-29，V27）】
+  1. 特殊编号交换：
+     - NO. 777：Seven minutes in heaven（Boomstick Mick，原 NO. 1273）
+     - NO. 425：The Silver Standard（PatchworkPoltergeist，原 NO. 1382）
+     - 原 NO. 777 的 Winner 换到 NO. 1273；原 NO. 425 的《毕竟月亮就一个》换到 NO. 1382（主站/待翻译分类不变）。
+     - 正文分片内对应条目键名同步交换（shard-176.js 1273→777、shard-127.js 777→1273；shard-187.js 1382→425、shard-079.js 425→1382），阅读内容与编号保持一致。
+     - 封面文件按新编号规范互换/改名：待翻译/pending-0777.webp（Seven minutes in heaven）、pending-1273.webp（Winner）、pending-0425.webp（The Silver Standard）、主站/cover-1382.webp（毕竟月亮就一个）；旧封面已清理。
+     - site_data.json 与《小说目录.csv》同步更新并重新按编号排序。
+  2. 前 17 篇中文中的 10 组中英互译作品在详情页互相添加了跳转按钮（中文页显示「英文原作」，英文页显示「中文翻译」）：
+     - 02 珠玉冠冠是资深二刺螈 ↔ 793 Diamond Tiara Likes Anime
+     - 03 白银悸动 ↔ 871 A Silver Crush
+     - 04 你是维基百科吗？ ↔ 1920 What are you, Wikipedia?（英文条目正文暂缺）
+     - 05 不可抗力 ↔ 1883 Acts of Gods (Disambiguation)
+     - 06 可爱标记童子军露营大冒险！ ↔ 783 Cutie Mark Crusader Camping Trip
+     - 07 天堂七分钟 ↔ 777 Seven minutes in heaven
+     - 08 珠玉冠冠是galgame高蹄 ↔ 890 Diamond Tiara Likes Dating Sims
+     - 09 满目血红 ↔ 1730 Seeing Red
+     - 10 白银准则 ↔ 425 The Silver Standard
+     - 14 珠玉冠冠和白银勺勺的地狱之旅 ↔ 1371 Diamond Tiara and Silver Spoon’s Bogus Journey
+  3. 重建产物：05_数据/catalog.267173b362.js（1,176.3 KB，gzip 约 340.8 KB）；05_站点资源/styles.6c8d503b6a.css（220.4 KB，gzip 约 41.7 KB）；05_站点资源/app.b9c0847821.js（202.0 KB，gzip 约 54.6 KB）；详情分片按新编号/互译字段重新生成，index.html 1,717 B。
+  4. 校验：verify_split.py 0 错误；test_v27 全部通过（特殊编号详情/封面/正文、双向互译跳转、移动端按钮适配）。
+
+【V26 投稿邮箱更新版（2026-12-28，继续生效）】
   1. 投稿邮箱由 zxcdl514@gmail.com 改为 SILSPOONLAB@GMAIL.COM：投稿页邮箱卡片、mailto 写信链接与无障碍标签同步更新。
   2. 重建产物：05_站点资源/app.acb13dbf15.js（201.4 KB，gzip 约 54.4 KB）；styles.e11dfe1691.css、catalog.100a396c83.js、详情分片与 index.html 未变。
 

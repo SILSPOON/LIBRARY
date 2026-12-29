@@ -62,7 +62,7 @@ catalog_js = "window.__CATALOG_DATA__=" + jdump(catalog).replace("</", "<\\/") +
 detail_chunks = {}
 for n in data["novels"]:
     key = "%03d" % ((n["id"] - 1) // CHUNK_SIZE + 1)
-    detail_chunks.setdefault(key, {})[str(n["id"])] = {
+    detail = {
         "s": n.get("summary", "") or "",
         "src": n.get("source", "") or "",
         "du": n.get("dataUrl", "") or "",
@@ -70,6 +70,9 @@ for n in data["novels"]:
         "tw": n.get("totalWeight", 0),
         "c": [[c.get("label", ""), c.get("title", ""), c.get("rawTitle", ""), c.get("chars", 0), c.get("imgs", 0), c.get("weight", 0), 1 if c.get("preface") else 0] for c in n.get("chapters", [])],
     }
+    if n.get("related"):
+        detail["rel"] = n["related"]
+    detail_chunks.setdefault(key, {})[str(n["id"])] = detail
 
 # ---------- 3. 清理并写入生成目录 ----------
 for d in (DATA_DIR, ASSET_DIR):
